@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Najihah Content Studio</title>
+<meta name="theme-color" content="#4A263F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Studio">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fredoka:wght@600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plum:#4A263F; --pink:#D99BB0; --sage:#A8B7A0; --cream:#F5EBDD; --white:#FFFFFF; --char:#292929; --grey:#F2F2F2;
+  --line:#e7dccd; --muted:#7b6c72; --ok:#5f7f57; --bad:#b0485f; --warn:#b5832f;
+  --radius:14px; --shadow:0 1px 2px rgba(74,38,63,.06),0 6px 20px rgba(74,38,63,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"DM Sans",system-ui,sans-serif;color:var(--char);background:#fbf7f2;font-size:15px;line-height:1.5}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;color:var(--plum);margin:0 0 .4em;font-weight:600}
+h1{font-size:30px}h2{font-size:22px}h3{font-size:17px}
+a{color:var(--plum)}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+.side{background:var(--plum);color:#f6e9ef;padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.brand{font-family:"Playfair Display",serif;font-size:21px;padding:4px 10px 2px;color:#fff}
+.brand small{display:block;font-family:"DM Sans";font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--pink);margin-top:2px}
+.nav{margin-top:18px;display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;color:#f1dfe7;text-decoration:none;font-weight:500}
+.nav a:hover{background:rgba(255,255,255,.08)}
+.nav a.on{background:var(--cream);color:var(--plum)}
+.nav .n{margin-left:auto;font-size:12px;background:var(--pink);color:var(--plum);border-radius:20px;padding:0 8px;font-weight:700}
+.side .foot{margin-top:auto;font-size:12px;color:#cfb4c2;padding:10px}
+main{padding:28px 34px 80px;max-width:1320px;width:100%}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.top p{margin:0;color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.grid{display:grid;gap:16px}
+.stats{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.stat{padding:16px 18px;cursor:pointer}
+.stat .v{font-family:"Playfair Display",serif;font-size:34px;color:var(--plum);line-height:1.1}
+.stat .l{color:var(--muted);font-size:13px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--plum);background:var(--plum);color:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-weight:500;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{filter:brightness(1.12)}
+.btn.ghost{background:#fff;color:var(--plum)}
+.btn.soft{background:var(--cream);border-color:var(--cream);color:var(--plum)}
+.btn.pink{background:var(--pink);border-color:var(--pink);color:var(--plum)}
+.btn.ok{background:var(--ok);border-color:var(--ok)}
+.btn.bad{background:#fff;border-color:var(--bad);color:var(--bad)}
+.btn.sm{padding:5px 12px;font-size:13px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.done{background:var(--sage);border-color:var(--sage);color:#22311f}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spacer{flex:1}
+input[type=text],input[type=date],input[type=time],input[type=search],select,textarea{font:inherit;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;color:var(--char);width:100%}
+textarea{min-height:80px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pink);border-color:var(--pink)}
+label.f{display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:10px 0 4px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--grey);color:var(--char)}
+.pill.new{background:var(--grey)}
+.pill.progress{background:#f8e7c9;color:#7a5514}
+.pill.awaiting{background:#f6dbe5;color:var(--plum)}
+.pill.approved{background:#dfe8da;color:#2f4a29}
+.pill.rejected{background:#f5d6dc;color:var(--bad)}
+.pill.scheduled{background:#e2dcef;color:#46366e}
+.pill.published{background:var(--plum);color:#fff}
+.pill.mode{background:var(--cream);color:var(--plum)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative;cursor:pointer;transition:transform .12s}
+.tile:hover{transform:translateY(-2px)}
+.tile .im{aspect-ratio:4/5;background:var(--grey);display:block;width:100%;object-fit:cover}
+.tile .meta{padding:8px 10px}
+.tile .t{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .chk{position:absolute;top:8px;left:8px;width:24px;height:24px;border-radius:7px;background:rgba(255,255,255,.92);border:1.5px solid var(--plum);display:grid;place-items:center;font-weight:700;color:var(--plum)}
+.tile.sel{outline:3px solid var(--pink)}
+.tile .badge{position:absolute;top:8px;right:8px}
+.drop{border:2px dashed var(--pink);border-radius:var(--radius);background:#fff7fa;padding:26px;text-align:center;color:var(--plum);cursor:pointer}
+.drop.hot{background:#fbe5ee}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer;font-size:13px}
+.chip.on{background:var(--plum);border-color:var(--plum);color:#fff}
+.item{display:grid;grid-template-columns:150px 1fr 230px;gap:18px;align-items:start}
+.item + .item{margin-top:14px}
+.item .ref{width:150px;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:var(--grey);cursor:zoom-in}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.res{border:2px dashed var(--line);border-radius:12px;aspect-ratio:4/5;display:grid;place-items:center;text-align:center;padding:12px;color:var(--muted);font-size:13px;background:#fdfbf8;position:relative;outline:none;overflow:hidden}
+.res:focus,.res.hot{border-color:var(--pink);background:#fff3f7;color:var(--plum)}
+.res img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.res .over{position:absolute;left:8px;bottom:8px;right:8px;display:flex;gap:6px;justify-content:space-between}
+.num{font-family:"Playfair Display",serif;color:var(--pink);font-size:22px;margin-right:6px}
+.progress{height:8px;background:var(--grey);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--pink),var(--plum))}
+.list > div{padding:10px 0;border-bottom:1px solid var(--grey)}
+.list > div:last-child{border-bottom:0}
+.two{display:grid;grid-template-columns:minmax(300px,460px) 1fr;gap:24px;align-items:start}
+canvas.poster{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff;display:block}
+.vers{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.vers img{width:48px;aspect-ratio:4/5;object-fit:cover;border-radius:6px;border:2px solid transparent;cursor:pointer}
+.vers img.on{border-color:var(--plum)}
+.checks label{display:flex;gap:8px;align-items:flex-start;padding:4px 0;font-size:14px}
+.modal-bg{position:fixed;inset:0;background:rgba(41,20,35,.55);display:grid;place-items:center;z-index:50;padding:20px}
+.modal{background:#fff;border-radius:18px;max-width:920px;width:100%;max-height:92vh;overflow:auto;padding:22px;position:relative}
+.modal .x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:26px;cursor:pointer;color:var(--plum)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--plum);color:#fff;padding:10px 18px;border-radius:999px;z-index:99;box-shadow:var(--shadow);font-weight:500}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .h{font-size:12px;font-weight:700;color:var(--muted);text-align:center;padding:4px}
+.cal .d{background:#fff;border:1px solid var(--line);border-radius:10px;min-height:104px;padding:6px;font-size:12px}
+.cal .d.out{opacity:.4}
+.cal .d.today{border-color:var(--plum);box-shadow:inset 0 0 0 1px var(--plum)}
+.cal .dn{font-weight:700;color:var(--plum)}
+.cal .ev{display:flex;gap:4px;align-items:center;margin-top:4px;background:var(--cream);border-radius:6px;padding:3px;cursor:pointer}
+.cal .ev.pub{background:#e7dfe5}
+.cal .ev img{width:22px;height:27px;object-fit:cover;border-radius:3px}
+pre.prompt{white-space:pre-wrap;background:#fbf7f2;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:12.5px;max-height:320px;overflow:auto;font-family:ui-monospace,Menlo,Consolas,monospace}
+.swatch{display:inline-block;width:18px;height:18px;border-radius:5px;border:1px solid rgba(0,0,0,.1);vertical-align:middle}
+.guide ol li{margin-bottom:8px}
+.empty{text-align:center;padding:40px 20px;color:var(--muted)}
+.post{display:grid;grid-template-columns:220px 1fr;gap:18px}
+.post + .post{margin-top:16px}
+.strip{display:flex;gap:6px;flex-wrap:wrap}
+.strip .s{position:relative}
+.strip img{width:64px;aspect-ratio:4/5;object-fit:cover;border-radius:6px;display:block}
+.strip .s span{position:absolute;top:2px;left:2px;background:var(--plum);color:#fff;font-size:11px;border-radius:4px;padding:0 4px}
+.strip .s .mv{display:flex;justify-content:space-between}
+.strip .s .mv button{border:0;background:none;cursor:pointer;color:var(--plum);font-size:13px;padding:0 4px}
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  .side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:10px}
+  .nav{flex-direction:row;flex-wrap:wrap;margin:0}
+  .nav a{padding:6px 10px;font-size:13px}
+  .side .foot{display:none}
+  .brand{font-size:16px;width:100%}
+  .brand br{display:none}
+  .brand small{display:none}
+  main{padding:18px 14px 60px}
+  .item{grid-template-columns:100px 1fr}
+  .item .ref{width:100px}
+  .item .resw{grid-column:1/-1;max-width:260px}
+  .two,.post{grid-template-columns:1fr}
+  .cal .d{min-height:70px;padding:3px;font-size:10px}
+  .cal .ev span{display:none}
+  .top h1{font-size:24px}
+  .grid[style*="1fr 1fr"]{grid-template-columns:1fr!important}
+  .stats{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">Najihah<br>Content Studio<small>Najihah Fadzil</small></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="foot">Semua data disimpan dalam browser ini sahaja. Buat backup selalu di Tetapan.</div>
+  </aside>
+  <main id="main"></main>
+</div>
+<input type="file" id="filePick" accept="image/*" multiple hidden>
+<div id="modalRoot"></div>
+
+<script>
+/* ================= Utilities ================= */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+const now = () => new Date().toISOString();
+const TOUCH = matchMedia('(pointer: coarse)').matches;
+const MONTHS = ['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
+const MONTHS_FULL = ['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
+const fmtDate = iso => { if (!iso) return ''; const d = new Date(iso); return `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+const fmtTime = iso => { const d = new Date(iso); return d.toLocaleTimeString('ms-MY', {hour:'2-digit', minute:'2-digit'}); };
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2400); }
+
+/* ================= Storage (IndexedDB) ================= */
+const idb = (() => {
+  let dbp;
+  const open = () => dbp || (dbp = new Promise((res, rej) => {
+    const r = indexedDB.open('najihah-content-studio', 1);
+    r.onupgradeneeded = () => { const d = r.result; d.createObjectStore('kv'); d.createObjectStore('blobs'); };
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  }));
+  const tx = async (store, mode, fn) => { const d = await open(); return new Promise((res, rej) => {
+    const t = d.transaction(store, mode); const req = fn(t.objectStore(store));
+    t.oncomplete = () => res(req && req.result); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error);
+  }); };
+  return {
+    get: (st, k) => tx(st, 'readonly', s => s.get(k)),
+    put: (st, k, v) => tx(st, 'readwrite', s => s.put(v, k)),
+    del: (st, k) => tx(st, 'readwrite', s => s.delete(k)),
+    keys: st => tx(st, 'readonly', s => s.getAllKeys()),
+    clear: st => tx(st, 'readwrite', s => s.clear()),
+  };
+})();
+
+const urlCache = new Map();
+async function blobUrl(id) {
+  if (!id) return '';
+  if (urlCache.has(id)) return urlCache.get(id);
+  const b = await idb.get('blobs', id); if (!b) return '';
+  const u = URL.createObjectURL(b); urlCache.set(id, u); return u;
+}
+function hydrate(root = document) {
+  $$('img[data-blob]', root).forEach(async img => {
+    const id = img.dataset.blob; if (!id || img.dataset.loaded === id) return;
+    img.dataset.loaded = id; img.src = await blobUrl(id);
+  });
+}
+async function saveBlob(blob) { const id = uid(); await idb.put('blobs', id, blob); return id; }
+function imgSize(blob) { return new Promise(res => { const u = URL.createObjectURL(blob); const im = new Image(); im.onload = () => { res({w: im.naturalWidth, h: im.naturalHeight}); URL.revokeObjectURL(u); }; im.onerror = () => res({w:0,h:0}); im.src = u; }); }
+function loadImg(src) { return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = src; }); }
+
+/* ================= State ================= */
+const DEFAULT_SETTINGS = {
+  brandName: 'Najihah Fadzil',
+  signature: 'Najihah Fadzil',
+  fonts: { comic: 'Fredoka Bold', quote: 'Playfair Display', body: 'DM Sans', signature: 'Playfair Display Regular' },
+  colors: [
+    {name:'Deep plum', hex:'#4A263F'}, {name:'Dusty pink', hex:'#D99BB0'}, {name:'Sage', hex:'#A8B7A0'},
+    {name:'Warm cream', hex:'#F5EBDD'}, {name:'White', hex:'#FFFFFF'}, {name:'Charcoal', hex:'#292929'}, {name:'Light grey', hex:'#F2F2F2'}
+  ],
+  background: 'auto',
+  modesty: 'Hijab must be long enough to fully cover the chest. Loose, long-sleeved tops. Loose long pants or loose long skirts. No tight clothing, no leggings, nothing that shows body shape.',
+  language: 'natural, conversational Bahasa Melayu (Malaysia) — warm and friendly, not a stiff word-for-word translation',
+  extraRules: '',
+  captionTone: 'santai, mesra dan jujur, macam kawan bercerita',
+  chatgptUrl: 'https://chatgpt.com/',
+  metricool: { timezone: 'Asia/Kuala_Lumpur', draft: true, instagram: true, tiktok: false, brand: '' },
+};
+let S = { refs: [], collections: ['Umum'], batches: [], items: [], posts: [], activity: [], settings: structuredClone(DEFAULT_SETTINGS) };
+const ui = { view: 'dashboard', lib: { col: 'all', q: '', cat: '', sel: new Set(), selecting: false }, batchId: null, activeItem: null, reviewFilter: 'awaiting', reviewId: null, capSel: new Set(), calMonth: null };
+
+let saveTimer;
+function save() { clearTimeout(saveTimer); saveTimer = setTimeout(() => idb.put('kv', 'state', S).catch(e => toast('Gagal simpan: ' + e.message)), 250); }
+function log(text) { S.activity.unshift({ at: now(), text }); S.activity = S.activity.slice(0, 200); }
+async function loadState() {
+  const st = await idb.get('kv', 'state');
+  if (st) { S = Object.assign(S, st); S.settings = Object.assign(structuredClone(DEFAULT_SETTINGS), st.settings || {}); S.settings.metricool = Object.assign(structuredClone(DEFAULT_SETTINGS.metricool), (st.settings||{}).metricool || {}); }
+}
+
+const ref = id => S.refs.find(r => r.id === id);
+const item = id => S.items.find(i => i.id === id);
+const batch = id => S.batches.find(b => b.id === id);
+const post = id => S.posts.find(p => p.id === id);
+const curVer = it => it.versions[it.cur] || null;
+function itemStatus(it) {
+  if (it.decision === 'approved') return 'approved';
+  if (it.decision === 'rejected') return 'rejected';
+  if (it.versions.length) return 'awaiting';
+  if (it.promptCopied) return 'progress';
+  return 'new';
+}
+const STATUS_LABEL = { new: 'Belum mula', progress: 'Dalam proses', awaiting: 'Menunggu semakan', approved: 'Diluluskan', rejected: 'Ditolak', scheduled: 'Dijadualkan', published: 'Diterbitkan', draft: 'Draf' };
+const postStatus = p => p.published ? 'published' : (p.date ? 'scheduled' : 'draft');
+const postOfItem = id => S.posts.find(p => p.itemIds.includes(id));
+
+/* ================= Modes & prompts ================= */
+const MODES = {
+  A: { name: 'Mode A – Ilustrasi Karakter', short: 'Ilustrasi' },
+  B: { name: 'Mode B – Quote / Tipografi', short: 'Quote' },
+  C: { name: 'Mode C – Infografik / Edukasi', short: 'Infografik' },
+  D: { name: 'Mode D – Foto Sebenar', short: 'Foto' },
+};
+function modeRules(m) {
+  const st = S.settings, f = st.fonts;
+  const r = {
+    A: `MODE A – CHARACTER ILLUSTRATION
+- Illustrated characters in a storytelling scene, clean modern flat/soft illustration style.
+- Where people appear, use modest Malay Muslimah characters: ${st.modesty}
+- Any male characters must also be modestly dressed.
+- Headline font: ${f.comic}. Body font: ${f.body}.`,
+    B: `MODE B – QUOTE / TYPOGRAPHY
+- Typography-led design focused on the meaningful quote. No characters needed.
+- Elegant hierarchy, generous white space, small decorative accents in brand colours only.
+- Headline/quote font: ${f.quote}. Supporting text: ${f.body}.`,
+    C: `MODE C – INFOGRAPHIC / EDUCATIONAL
+- Use clear diagrams, icons, numbered steps, mind maps or simple charts to explain the content.
+- A character is optional; if used, follow these modesty rules: ${st.modesty}
+- Headline font: ${f.comic} or ${f.quote} (pick one). Body font: ${f.body}.`,
+    D: `MODE D – REAL PHOTO / PHOTOREALISTIC
+- Realistic, high-quality photography style for products, food, lifestyle or objects. Natural light, clean styling.
+- If I attached an original product photo, keep the REAL product packaging exactly as it is (shape, label, colours, product logo and wording). Do not redraw, rename or invent packaging.
+- Any people shown must follow these modesty rules: ${st.modesty}
+- Headline font: ${f.quote} or ${f.body} Bold. Body font: ${f.body}.`,
+  };
+  return r[m];
+}
+function bgRule() {
+  const b = S.settings.background;
+  if (b === 'white') return 'Background: clean white.';
+  if (b === 'dots') return 'Background: white with a subtle pattern of tiny dots.';
+  return 'Background: choose automatically between clean white OR white with subtle tiny dots, whichever suits this design (a soft brand-colour panel is fine for photo designs).';
+}
+function brandBlock() {
+  const st = S.settings;
+  return `BRAND KIT – ${st.brandName}
+- Colours (use only these): ${st.colors.map(c => `${c.name} ${c.hex}`).join(', ')}.
+- Fonts: comic/illustration headline = ${st.fonts.comic}; quote headline = ${st.fonts.quote}; body = ${st.fonts.body}. Use a maximum of TWO font families on this poster.
+- ${bgRule()}
+- Signature: the text "${st.signature}" in ${st.fonts.signature}, small and understated, in the bottom-right corner. No highlight, no background box, no other logo.
+- Keep the look consistent with a calm, elegant, feminine brand.`;
+}
+function buildPrompt(it) {
+  const st = S.settings, r = ref(it.refId);
+  const modeSection = it.mode === 'auto'
+    ? `First decide which design mode fits the reference best (A, B, C or D) and follow its rules:\n\n${['A','B','C','D'].map(modeRules).join('\n\n')}`
+    : `Use this design mode:\n\n${modeRules(it.mode)}`;
+  return `You are my poster designer for the brand "${st.brandName}". I have attached ONE reference poster${it.hasProduct ? ' and ONE original product photo' : ''}. Turn it into a NEW, ORIGINAL Instagram poster in my brand style. Adapt the idea and layout — do not copy it exactly.
+
+STEP 1 — ANALYSE AND ADAPT (reply in text first, keep it short)
+1. Extract all visible text from the reference.
+2. Explain the key message in one sentence.
+3. Describe the composition, typography, colours and visual hierarchy in a few bullets.
+4. Adapt the message into ${st.language}. Keep the original meaning. Do NOT add scientific, medical or health claims that the reference does not support, and do not exaggerate any claim.
+Then give me this block exactly (in Bahasa Melayu):
+MODE: (A, B, C or D)
+HEADLINE: ...
+BODY: ...
+POINTS:
+- ... (optional, max 5)
+
+STEP 2 — GENERATE THE POSTER IMAGE
+- Format: Instagram portrait, 4:5 ratio, 1080 × 1350 px. If an exact size is not possible, use a portrait image and keep all text and key content inside the central 4:5 area with safe margins.
+- Make ONE single poster for this reference only. No collage, no grid, no side-by-side versions.
+- Use the Bahasa Melayu HEADLINE, BODY and POINTS from Step 1, spelled exactly, sharp and easy to read on a phone.
+- Remove the original creator's name, logo, handle and watermark.
+
+${modeSection}
+
+${brandBlock()}
+${st.extraRules ? `\nEXTRA RULES\n${st.extraRules}\n` : ''}${it.notes ? `\nNOTES FOR THIS POSTER\n${it.notes}\n` : ''}${r && r.notes ? `\nREFERENCE NOTES\n${r.notes}\n` : ''}`.trim();
+}
+function buildRevisionPrompt(it) {
+  const rv = it.revision || {}; const lines = [];
+  if (rv.useText) {
+    lines.push('Replace the text with exactly this Bahasa Melayu text (check the spelling stays exactly as written):');
+    if (it.text.headline) lines.push(`HEADLINE: ${it.text.headline}`);
+    if (it.text.body) lines.push(`BODY: ${it.text.body}`);
+    if (it.text.points) lines.push(`POINTS:\n${it.text.points}`);
+  }
+  if (rv.size === 'bigger') lines.push('Make the text larger and easier to read on a phone.');
+  if (rv.size === 'smaller') lines.push('Make the text slightly smaller so the design can breathe.');
+  if (rv.pos) lines.push(`Move the main text block to the ${rv.pos} of the poster.`);
+  if (rv.spelling) lines.push('Check every Bahasa Melayu word for spelling and fix any mistakes or garbled letters.');
+  if (rv.signature) lines.push(`Make sure the signature "${S.settings.signature}" is small, in ${S.settings.fonts.signature}, bottom-right, with no highlight or box.`);
+  if (rv.modesty) lines.push(`Fix the characters' clothing: ${S.settings.modesty}`);
+  if (rv.note) lines.push(rv.note);
+  if (!lines.length) lines.push('(Tulis perubahan yang anda mahu di ruangan nota)');
+  return `Please revise the poster you just made. Keep everything else the same (style, layout, brand colours, 4:5 portrait 1080×1350, one poster only, no collage).\n\nChanges:\n- ${lines.join('\n- ')}`;
+}
+function buildCaptionPrompt(p) {
+  const st = S.settings;
+  const its = p.itemIds.map(item);
+  const desc = its.map((it, i) => {
+    const t = it.text; const r = ref(it.refId);
+    return `Poster ${i + 1}${r ? ` (${r.title})` : ''}:\nHEADLINE: ${t.headline || '-'}\nBODY: ${t.body || '-'}${t.points ? `\nPOINTS:\n${t.points}` : ''}`;
+  }).join('\n\n');
+  const carousel = its.length > 1;
+  return `Tulis caption media sosial (Instagram & TikTok) dalam Bahasa Melayu untuk brand "${st.brandName}". Nada: ${st.captionTone}.
+${carousel ? `Ini satu post CAROUSEL dengan ${its.length} poster.` : 'Ini satu post poster tunggal.'}
+Saya juga lampirkan gambar poster (jika ada). Kandungan poster:
+
+${desc}
+
+Peraturan:
+- Kekalkan maksud asal. Jangan tambah dakwaan saintifik atau kesihatan yang tiada sokongan.
+- Bahasa Melayu Malaysia yang natural, bukan terjemahan kaku.
+- Hashtag: 8–15, campuran Bahasa Melayu dan Inggeris, relevan dengan topik.
+
+Jawab TEPAT dalam format ini (jangan ubah tajuk bahagian):
+=== SUSUNAN CAROUSEL ===
+${carousel ? '(senaraikan nombor poster ikut susunan terbaik, contoh: 2, 1, 3, dan satu ayat sebab)' : '1'}
+=== CAPTION PENDEK ===
+(1–2 ayat + CTA)
+=== CAPTION PANJANG ===
+(100–200 patah perkataan, ada hook di ayat pertama, ada CTA di akhir)
+=== HASHTAG ===
+(#hashtag dalam satu baris)
+=== CTA ===
+(3 pilihan CTA, satu baris setiap satu)`;
+}
+function parseAnalysis(text) {
+  const out = {};
+  const grab = (key, stop) => { const m = text.match(new RegExp(`${key}\\s*:?\\s*([\\s\\S]*?)(?=\\n\\s*(?:${stop})\\s*:|$)`, 'i')); return m ? m[1].trim() : ''; };
+  const mm = text.match(/MODE\s*:?\s*\**\s*([ABCD])\b/i); if (mm) out.mode = mm[1].toUpperCase();
+  out.headline = grab('HEADLINE', 'BODY|POINTS|MODE').replace(/^\*+|\*+$/g, '').trim();
+  out.body = grab('BODY', 'POINTS|HEADLINE|MODE').replace(/^\*+|\*+$/g, '').trim();
+  out.points = grab('POINTS', 'HEADLINE|BODY|MODE|STEP').trim();
+  return out;
+}
+function parseCaption(text) {
+  const sec = name => { const m = text.match(new RegExp(`===\\s*${name}\\s*===\\s*([\\s\\S]*?)(?====|$)`, 'i')); return m ? m[1].trim() : ''; };
+  return { order: sec('SUSUNAN CAROUSEL'), short: sec('CAPTION PENDEK'), long: sec('CAPTION PANJANG'), hashtags: sec('HASHTAG'), cta: sec('CTA') };
+}
+
+/* ================= Clipboard ================= */
+async function copyText(t, msg = 'Prompt disalin. Tampal dalam ChatGPT.') {
+  try { await navigator.clipboard.writeText(t); toast(msg); }
+  catch { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast(msg); }
+}
+async function toPng(blob) {
+  if (blob.type === 'image/png') return blob;
+  const im = await loadImg(URL.createObjectURL(blob)); const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext('2d').drawImage(im, 0, 0);
+  return new Promise(r => c.toBlob(r, 'image/png'));
+}
+async function copyImage(blobId, name = 'rujukan') {
+  const b = await idb.get('blobs', blobId);
+  try { const png = await toPng(b); await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]); toast('Gambar disalin. Tampal (Ctrl+V) dalam ChatGPT.'); }
+  catch { downloadBlob(b, `${name}.${(b.type.split('/')[1] || 'png').replace('jpeg','jpg')}`); toast('Browser tak benarkan salin gambar, jadi gambar dimuat turun. Seret ke ChatGPT.'); }
+}
+function downloadBlob(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+
+/* ================= Poster rendering (1080×1350) ================= */
+const W = 1080, H = 1350;
+const defaultFit = () => ({ mode: 'cover', x: 50, y: 50, bg: '#FFFFFF', sig: false, sigSize: 26, sigColor: '#4A263F' });
+async function renderPoster(it, canvas) {
+  const v = curVer(it); canvas = canvas || document.createElement('canvas');
+  canvas.width = W; canvas.height = H; const ctx = canvas.getContext('2d');
+  const fit = Object.assign(defaultFit(), it.fit || {});
+  ctx.fillStyle = fit.bg || '#fff'; ctx.fillRect(0, 0, W, H);
+  if (v) {
+    const im = await loadImg(await blobUrl(v.blob)); const iw = im.naturalWidth, ih = im.naturalHeight;
+    const s = fit.mode === 'contain' ? Math.min(W / iw, H / ih) : Math.max(W / iw, H / ih);
+    const dw = iw * s, dh = ih * s;
+    ctx.drawImage(im, (W - dw) * (fit.x / 100), (H - dh) * (fit.y / 100), dw, dh);
+  }
+  if (fit.sig) {
+    try { await document.fonts.load(`${fit.sigSize}px "Playfair Display"`); } catch {}
+    ctx.font = `400 ${fit.sigSize}px "Playfair Display", Georgia, serif`; ctx.fillStyle = fit.sigColor; ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText(S.settings.signature, W - 46, H - 42);
+  }
+  return canvas;
+}
+async function posterBlob(it) { const c = await renderPoster(it); return new Promise(r => c.toBlob(r, 'image/png')); }
+const fileSafe = s => String(s || 'poster').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'poster';
+
+/* ================= ZIP (no compression) ================= */
+const CRC = (() => { const t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(u8) { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function makeZip(files) {
+  const enc = new TextEncoder(), parts = [], central = []; let offset = 0;
+  for (const f of files) {
+    const name = enc.encode(f.name), data = f.data, crc = crc32(data);
+    const lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, 0, true);
+    lh.setUint16(10, 0, true); lh.setUint16(12, 0x21, true); lh.setUint32(14, crc, true); lh.setUint32(18, data.length, true);
+    lh.setUint32(22, data.length, true); lh.setUint16(26, name.length, true); lh.setUint16(28, 0, true);
+    parts.push(lh.buffer, name, data);
+    const ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true);
+    ch.setUint16(10, 0, true); ch.setUint16(12, 0, true); ch.setUint16(14, 0x21, true); ch.setUint32(16, crc, true);
+    ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true); ch.setUint16(28, name.length, true);
+    ch.setUint32(42, offset, true);
+    central.push(ch.buffer, name);
+    offset += 30 + name.length + data.length;
+  }
+  const cdSize = central.reduce((a, p) => a + p.byteLength, 0);
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+  end.setUint32(12, cdSize, true); end.setUint32(16, offset, true);
+  return new Blob([...parts, ...central, end.buffer], { type: 'application/zip' });
+}
+const csvCell = v => { const s = String(v ?? ''); return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+
+/* ================= Modal ================= */
+function openModal(html, onMount) {
+  $('#modalRoot').innerHTML = `<div class="modal-bg" data-act="closeModalBg"><div class="modal"><button class="x" data-act="closeModal" title="Tutup">×</button>${html}</div></div>`;
+  hydrate($('#modalRoot')); onMount && onMount($('#modalRoot'));
+}
+function closeModal() { $('#modalRoot').innerHTML = ''; }
+
+/* ================= Views ================= */
+const VIEWS = [
+  ['dashboard', 'Dashboard'], ['library', 'Reference Library'], ['batch', 'Batch Studio'], ['review', 'Review & Approval'],
+  ['captions', 'Caption Studio'], ['calendar', 'Kalendar'], ['publish', 'Publishing'], ['settings', 'Tetapan'], ['guide', 'Cara Guna'],
+];
+function renderNav() {
+  const awaiting = S.items.filter(i => itemStatus(i) === 'awaiting').length;
+  $('#nav').innerHTML = VIEWS.map(([k, l]) => `<a href="#${k}" class="${ui.view === k ? 'on' : ''}">${l}${k === 'review' && awaiting ? `<span class="n">${awaiting}</span>` : ''}</a>`).join('');
+}
+function render() {
+  renderNav();
+  const fn = { dashboard: vDashboard, library: vLibrary, batch: vBatch, review: vReview, captions: vCaptions, calendar: vCalendar, publish: vPublish, settings: vSettings, guide: vGuide }[ui.view] || vDashboard;
+  $('#main').innerHTML = fn();
+  hydrate($('#main'));
+  if (ui.view === 'review' && ui.reviewId) drawReviewCanvas();
+}
+function go(view) { location.hash = view; }
+window.addEventListener('hashchange', () => { const [v, id] = location.hash.slice(1).split('/'); ui.view = v || 'dashboard'; if (v === 'batch') ui.batchId = id || null; if (v === 'review') ui.reviewId = id || null; render(); window.scrollTo(0, 0); });
+
+/* ---------- Dashboard ---------- */
+function vDashboard() {
+  const st = { new: 0, progress: 0, awaiting: 0, approved: 0, rejected: 0 }; S.items.forEach(i => st[itemStatus(i)]++);
+  const sched = S.posts.filter(p => postStatus(p) === 'scheduled').length, pub = S.posts.filter(p => p.published).length;
+  const stats = [
+    ['Poster rujukan', S.refs.length, 'library'], ['Dalam proses', st.new + st.progress, 'batch'], ['Menunggu kelulusan', st.awaiting, 'review'],
+    ['Diluluskan', st.approved, 'review'], ['Dijadualkan', sched, 'calendar'], ['Diterbitkan', pub, 'calendar'],
+  ];
+  const batches = [...S.batches].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 6);
+  const upcoming = S.posts.filter(p => postStatus(p) === 'scheduled').sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)).slice(0, 5);
+  return `<div class="top"><div><h1>Assalamualaikum, Najihah</h1><p>Ini ringkasan studio kandungan kau hari ini.</p></div>
+    <div class="row"><button class="btn" data-act="newBatchUpload">+ Batch baru</button><a class="btn ghost" href="#library">Reference Library</a></div></div>
+  <div class="grid stats">${stats.map(([l, v, to]) => `<div class="card stat" data-act="goto" data-to="${to}"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('')}</div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));margin-top:18px">
+    <div class="card"><h3>Batch terkini</h3>${batches.length ? `<div class="list">${batches.map(b => batchRow(b)).join('')}</div>` : `<div class="empty">Belum ada batch. Mula dengan upload 5–20 poster rujukan.<br><br><button class="btn" data-act="newBatchUpload">Upload batch pertama</button></div>`}</div>
+    <div class="card"><h3>Akan datang</h3>${upcoming.length ? `<div class="list">${upcoming.map(p => `<div class="row"><b>${fmtDate(p.date)}</b> ${esc(p.time || '')}<span class="spacer"></span>${postThumbs(p, 3)}</div>`).join('')}</div>` : '<p class="muted small">Tiada post dijadualkan lagi.</p>'}
+      <h3 style="margin-top:16px">Aktiviti terkini</h3>${S.activity.length ? `<div class="list small">${S.activity.slice(0, 10).map(a => `<div><span class="muted">${fmtDate(a.at)}, ${fmtTime(a.at)}</span> · ${esc(a.text)}</div>`).join('')}</div>` : '<p class="muted small">Belum ada aktiviti.</p>'}
+    </div>
+  </div>`;
+}
+function batchRow(b) {
+  const its = S.items.filter(i => i.batchId === b.id); const done = its.filter(i => ['awaiting', 'approved', 'rejected'].includes(itemStatus(i))).length;
+  const appr = its.filter(i => itemStatus(i) === 'approved').length;
+  return `<div style="cursor:pointer" data-act="openBatch" data-id="${b.id}"><div class="row"><b>${esc(b.name)}</b><span class="spacer"></span><span class="muted small">${fmtDate(b.createdAt)}</span></div>
+  <div class="row small muted" style="margin:4px 0">${its.length} poster · ${done} siap dijana · ${appr} diluluskan</div>
+  <div class="progress"><i style="width:${its.length ? Math.round(done / its.length * 100) : 0}%"></i></div></div>`;
+}
+function postThumbs(p, n = 4) { return `<span class="strip">${p.itemIds.slice(0, n).map(id => { const it = item(id); const v = it && curVer(it); return v ? `<img data-blob="${v.blob}" style="width:30px">` : ''; }).join('')}</span>`; }
+
+/* ---------- Library ---------- */
+function filteredRefs() {
+  const L = ui.lib, q = L.q.toLowerCase();
+  return S.refs.filter(r => (L.col === 'all' || r.collection === L.col) && (!L.cat || r.category === L.cat) && (!q || [r.title, r.notes, r.category].join(' ').toLowerCase().includes(q)))
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+}
+function vLibrary() {
+  const L = ui.lib, refs = filteredRefs(), cats = [...new Set(S.refs.map(r => r.category).filter(Boolean))].sort();
+  return `<div class="top"><div><h1>Reference Library</h1><p>${S.refs.length} poster rujukan dalam ${S.collections.length} koleksi.</p></div>
+    <div class="row"><button class="btn ghost" data-act="newCollection">+ Koleksi</button>
+    <button class="btn ${L.selecting ? 'pink' : 'ghost'}" data-act="toggleSelect">${L.selecting ? 'Batal pilih' : 'Pilih untuk batch'}</button>
+    <button class="btn" data-act="uploadRefs">+ Upload rujukan</button></div></div>
+  <div class="drop" data-drop="library">${TOUCH ? 'Tekan sini untuk upload dari galeri.' : 'Seret gambar poster ke sini, atau <b>klik untuk upload</b>.'} Gambar akan masuk koleksi <b>${esc(L.col === 'all' ? 'Umum' : L.col)}</b>.</div>
+  <div class="row" style="margin:16px 0 10px">
+    <div class="chips"><span class="chip ${L.col === 'all' ? 'on' : ''}" data-act="libCol" data-v="all">Semua</span>${S.collections.map(c => `<span class="chip ${L.col === c ? 'on' : ''}" data-act="libCol" data-v="${esc(c)}">${esc(c)} <span class="muted">${S.refs.filter(r => r.collection === c).length}</span></span>`).join('')}</div>
+    <span class="spacer"></span>
+    <select data-in="libCat" style="width:auto"><option value="">Semua kategori</option>${cats.map(c => `<option ${L.cat === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
+    <input type="search" placeholder="Cari tajuk / nota" data-in="libQ" value="${esc(L.q)}" style="width:220px">
+  </div>
+  ${L.selecting ? `<div class="card row" style="margin-bottom:12px;padding:12px 16px;position:sticky;top:8px;z-index:5"><b>${L.sel.size} dipilih</b> <span class="muted small">(maksimum 20 untuk satu batch)</span><span class="spacer"></span>
+    <button class="btn ghost sm" data-act="selAll">Pilih semua yang dipapar</button>
+    <select data-in="moveCol" style="width:auto"><option value="">Pindah ke koleksi…</option>${S.collections.map(c => `<option>${esc(c)}</option>`).join('')}</select>
+    <button class="btn sm" data-act="batchFromSel" ${L.sel.size ? '' : 'disabled'}>Buat batch daripada pilihan</button></div>` : ''}
+  ${refs.length ? `<div class="thumbs">${refs.map(r => `<div class="tile ${L.sel.has(r.id) ? 'sel' : ''}" data-act="${L.selecting ? 'selRef' : 'openRef'}" data-id="${r.id}">
+      <img class="im" data-blob="${r.blob}" alt="">${L.selecting ? `<span class="chk">${L.sel.has(r.id) ? '✓' : ''}</span>` : ''}
+      <div class="meta"><div class="t">${esc(r.title)}</div><div class="small muted">${esc(r.category || 'Tiada kategori')} · ${esc(r.collection)}</div>${(r.usedIn || []).length ? `<div class="small muted">Diguna ${r.usedIn.length}×</div>` : ''}</div></div>`).join('')}</div>`
+    : `<div class="empty">Tiada rujukan di sini lagi.</div>`}`;
+}
+function refModal(r) {
+  const cats = [...new Set(S.refs.map(x => x.category).filter(Boolean))];
+  openModal(`<div class="two"><div><img data-blob="${r.blob}" style="width:100%;border-radius:12px;border:1px solid var(--line)"><p class="small muted">${r.w}×${r.h}px · ditambah ${fmtDate(r.createdAt)}</p></div>
+    <div><h2>Butiran rujukan</h2>
+    <label class="f">Tajuk</label><input type="text" id="rTitle" value="${esc(r.title)}">
+    <label class="f">Kategori</label><input type="text" id="rCat" list="catList" value="${esc(r.category || '')}" placeholder="cth: Parenting, Kesihatan, Produk"><datalist id="catList">${cats.map(c => `<option value="${esc(c)}">`).join('')}</datalist>
+    <label class="f">Koleksi</label><select id="rCol">${S.collections.map(c => `<option ${c === r.collection ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
+    <label class="f">Nota (akan dimasukkan dalam prompt)</label><textarea id="rNotes" placeholder="cth: fokus pada mesej sabar, buang bahagian promosi">${esc(r.notes || '')}</textarea>
+    <div class="row" style="margin-top:14px"><button class="btn" data-act="saveRef" data-id="${r.id}">Simpan</button><button class="btn ghost" data-act="refToBatch" data-id="${r.id}">Guna dalam batch baru</button><span class="spacer"></span><button class="btn bad sm" data-act="delRef" data-id="${r.id}">Padam</button></div>
+    ${(r.usedIn || []).length ? `<p class="small muted" style="margin-top:12px">Pernah diguna dalam: ${r.usedIn.map(id => batch(id)).filter(Boolean).map(b => esc(b.name)).join(', ')}</p>` : ''}
+    </div></div>`);
+}
+async function addRefs(files, collection) {
+  const out = [];
+  for (const f of files) {
+    if (!f.type.startsWith('image/')) continue;
+    const { w, h } = await imgSize(f); const blob = await saveBlob(f);
+    const r = { id: uid(), blob, w, h, title: (f.name || 'Poster').replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').slice(0, 60) || 'Poster', notes: '', category: '', collection: collection || 'Umum', createdAt: now(), usedIn: [] };
+    S.refs.push(r); out.push(r);
+  }
+  if (!S.collections.includes(collection || 'Umum')) S.collections.push(collection || 'Umum');
+  if (out.length) log(`${out.length} poster rujukan ditambah ke ${collection || 'Umum'}`);
+  save(); return out;
+}
+
+/* ---------- Batch Studio ---------- */
+function createBatch(refs, name) {
+  const b = { id: uid(), name: name || `Batch ${fmtDate(now())}${S.batches.length ? ' #' + (S.batches.length + 1) : ''}`, createdAt: now() };
+  S.batches.push(b);
+  refs.slice(0, 20).forEach(r => {
+    S.items.push({ id: uid(), batchId: b.id, refId: r.id, mode: 'auto', hasProduct: false, productBlob: null, notes: '', promptCopied: false, versions: [], cur: -1, fit: defaultFit(), text: { headline: '', body: '', points: '' }, analysis: '', decision: '', checks: {}, revision: {}, createdAt: now() });
+    r.usedIn = [...new Set([...(r.usedIn || []), b.id])];
+  });
+  log(`Batch "${b.name}" dicipta dengan ${Math.min(refs.length, 20)} rujukan`); save();
+  return b;
+}
+function vBatch() {
+  if (ui.batchId && batch(ui.batchId)) return vBatchDetail(batch(ui.batchId));
+  const bs = [...S.batches].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  return `<div class="top"><div><h1>Batch Studio</h1><p>Upload 5–20 poster rujukan sekali gus. Setiap satu diproses berasingan.</p></div>
+    <div class="row"><a class="btn ghost" href="#library" data-act="pickFromLib">Pilih dari Library</a><button class="btn" data-act="newBatchUpload">+ Upload batch baru</button></div></div>
+  <div class="drop" data-drop="batch">${TOUCH ? 'Tekan sini untuk pilih 5–20 poster rujukan dari galeri.' : 'Seret 5–20 poster rujukan ke sini untuk terus buat batch baru, atau <b>klik untuk pilih fail</b>.'}</div>
+  <div class="card" style="margin-top:18px"><h3>Semua batch</h3>${bs.length ? `<div class="list">${bs.map(batchRow).join('')}</div>` : '<p class="muted">Belum ada batch.</p>'}</div>`;
+}
+function vBatchDetail(b) {
+  const its = S.items.filter(i => i.batchId === b.id);
+  const done = its.filter(i => i.versions.length).length;
+  return `<div class="top"><div><a href="#batch" class="small">← Semua batch</a><h1 style="margin-top:6px">${esc(b.name)}</h1>
+    <p>${its.length} rujukan · ${done}/${its.length} poster dah diupload balik</p></div>
+    <div class="row"><button class="btn ghost sm" data-act="renameBatch" data-id="${b.id}">Tukar nama</button><button class="btn ghost sm" data-act="setAllMode" data-id="${b.id}">Set mode semua…</button>
+    <a class="btn soft" href="${esc(S.settings.chatgptUrl)}" target="_blank" rel="noopener">Buka ChatGPT ↗</a>
+    <a class="btn" href="#review">Pergi ke Review</a></div></div>
+  <div class="card small" style="margin-bottom:16px;background:var(--cream);border-color:var(--cream)"><b>Aliran untuk setiap poster:</b> ① Copy gambar → tampal dalam chat baru ChatGPT ② Copy prompt → tampal &amp; hantar ③ ${TOUCH ? 'Bila siap, simpan gambar hasil ChatGPT ke galeri, kemudian tekan kotak <i>Hasil</i> di sini dan pilih gambar tu.' : 'Bila siap, copy gambar hasil ChatGPT (klik kanan → Copy image), klik kotak <i>Hasil</i> di sini dan tekan <b>Ctrl+V</b>.'} Guna <b>satu chat baru untuk setiap poster</b> supaya tak bercampur.</div>
+  ${its.map((it, n) => itemCard(it, n)).join('')}
+  <div class="row" style="margin-top:16px"><button class="btn ghost sm" data-act="addToBatch" data-id="${b.id}" ${its.length >= 20 ? 'disabled' : ''}>+ Tambah rujukan ke batch ini</button><span class="spacer"></span><button class="btn bad sm" data-act="delBatch" data-id="${b.id}">Padam batch</button></div>`;
+}
+function itemCard(it, n) {
+  const r = ref(it.refId), v = curVer(it), s = itemStatus(it);
+  const showAn = ui.openAnalysis === it.id;
+  return `<div class="card item" id="it-${it.id}">
+    <div><img class="ref" data-blob="${r ? r.blob : ''}" data-act="zoomRef" data-id="${it.refId}"><div class="small muted" style="margin-top:6px;word-break:break-word">${esc(r ? r.title : 'Rujukan dipadam')}</div></div>
+    <div>
+      <div class="row"><span class="num">${n + 1}</span><span class="pill ${s}">${STATUS_LABEL[s]}</span>${it.detectedMode ? `<span class="pill mode">ChatGPT: Mode ${it.detectedMode}</span>` : ''}</div>
+      <div class="row" style="margin-top:10px;align-items:flex-end">
+        <div style="flex:1;min-width:200px"><label class="f">Mode reka bentuk</label>
+          <select data-in="itemMode" data-id="${it.id}"><option value="auto" ${it.mode === 'auto' ? 'selected' : ''}>Auto – biar ChatGPT kesan</option>${Object.entries(MODES).map(([k, m]) => `<option value="${k}" ${it.mode === k ? 'selected' : ''}>${m.name}</option>`).join('')}</select></div>
+        <label class="row small" style="gap:6px;padding-bottom:8px"><input type="checkbox" data-in="itemProduct" data-id="${it.id}" ${it.hasProduct ? 'checked' : ''}> Ada foto produk asal</label>
+      </div>
+      ${it.hasProduct ? `<div class="row small" style="margin-top:6px">${it.productBlob ? `<img data-blob="${it.productBlob}" style="width:44px;height:44px;object-fit:cover;border-radius:6px"> <button class="btn soft sm" data-act="copyProduct" data-id="${it.id}">Copy foto produk</button>` : ''}<button class="btn ghost sm" data-act="pickProduct" data-id="${it.id}">${it.productBlob ? 'Tukar' : 'Upload'} foto produk</button><span class="muted">Lampirkan sekali dalam ChatGPT supaya pembungkusan kekal sama.</span></div>` : ''}
+      <label class="f">Nota tambahan (pilihan)</label><input type="text" data-in="itemNotes" data-id="${it.id}" value="${esc(it.notes)}" placeholder="cth: tukar contoh kepada situasi ibu bekerja">
+      <div class="steps">
+        <button class="btn soft sm" data-act="copyRefImg" data-id="${it.id}">① Copy gambar</button>
+        <button class="btn ${it.promptCopied ? 'done' : ''} sm" data-act="copyPrompt" data-id="${it.id}">② ${it.promptCopied ? 'Prompt disalin ✓' : 'Copy prompt'}</button>
+        <button class="btn ghost sm" data-act="viewPrompt" data-id="${it.id}">Lihat prompt</button>
+        <button class="btn ghost sm" data-act="toggleAnalysis" data-id="${it.id}">${showAn ? 'Tutup' : 'Tampal'} teks ChatGPT</button>
+      </div>
+      ${showAn ? `<div style="margin-top:10px"><label class="f">Tampal jawapan teks ChatGPT (bahagian MODE / HEADLINE / BODY / POINTS)</label>
+        <textarea id="an-${it.id}" placeholder="MODE: B&#10;HEADLINE: ...&#10;BODY: ...">${esc(it.analysis)}</textarea>
+        <div class="row" style="margin-top:6px"><button class="btn sm" data-act="saveAnalysis" data-id="${it.id}">Simpan &amp; ambil teks</button>${it.text.headline ? `<span class="small muted">Headline: <b>${esc(it.text.headline)}</b></span>` : ''}</div></div>`
+        : (it.text.headline ? `<p class="small" style="margin:10px 0 0"><span class="muted">Teks Melayu:</span> <b>${esc(it.text.headline)}</b></p>` : '')}
+    </div>
+    <div class="resw">
+      <div class="res" tabindex="0" data-res="${it.id}" data-drop="item" data-id="${it.id}">
+        ${v ? `<img data-blob="${v.blob}" style="object-position:${it.fit.x}% ${it.fit.y}%"><div class="over"><span class="pill ${s}">${v ? 'v' + (it.cur + 1) : ''}</span><a class="btn sm" href="#review/${it.id}">Review</a></div>`
+            : (TOUCH ? `<div data-act="pickResult" data-id="${it.id}" style="position:absolute;inset:0;display:grid;place-items:center;padding:12px"><div>③ <b>Hasil ChatGPT</b><br>Tekan sini untuk pilih poster dari galeri</div></div>` : `<div>③ <b>Hasil ChatGPT</b><br>Klik sini, kemudian <b>Ctrl+V</b><br>atau seret gambar ke sini</div>`)}
+      </div>
+      <div class="row" style="margin-top:6px;justify-content:center"><button class="btn ghost sm" data-act="pickResult" data-id="${it.id}">${v ? 'Upload versi baru' : 'Pilih fail'}</button></div>
+    </div>
+  </div>`;
+}
+async function attachResult(itemId, file) {
+  const it = item(itemId); if (!it || !file) return;
+  const blob = await saveBlob(file); const { w, h } = await imgSize(file);
+  it.versions.push({ blob, w, h, at: now() }); it.cur = it.versions.length - 1; it.decision = ''; it.promptCopied = true;
+  // auto-fit: if not 4:5, cover-crop centered
+  it.fit = Object.assign(defaultFit(), it.fit || {}, { x: 50, y: 50 });
+  log(`Poster ${ref(it.refId)?.title || ''} diupload (v${it.versions.length}${w && h ? `, ${w}×${h}` : ''})`);
+  save(); render();
+  if (w && h && Math.abs(w / h - 0.8) > 0.02) toast(`Saiz asal ${w}×${h}. App akan potong jadi 1080×1350. Laraskan di Review.`); else toast('Poster disimpan. Sedia untuk review.');
+}
+
+/* ---------- Review ---------- */
+function vReview() {
+  if (ui.reviewId && item(ui.reviewId) && curVer(item(ui.reviewId))) return vReviewDetail(item(ui.reviewId));
+  const f = ui.reviewFilter; const its = S.items.filter(i => i.versions.length && (f === 'all' || itemStatus(i) === f)).sort((a, b) => (curVer(b).at).localeCompare(curVer(a).at));
+  const cnt = k => S.items.filter(i => i.versions.length && itemStatus(i) === k).length;
+  return `<div class="top"><div><h1>Review &amp; Approval</h1><p>Semak setiap poster. Tiada apa diterbitkan tanpa kelulusan kau.</p></div></div>
+  <div class="chips" style="margin-bottom:16px">${[['awaiting', 'Menunggu'], ['approved', 'Diluluskan'], ['rejected', 'Ditolak'], ['all', 'Semua']].map(([k, l]) => `<span class="chip ${f === k ? 'on' : ''}" data-act="revFilter" data-v="${k}">${l} ${k !== 'all' ? cnt(k) : ''}</span>`).join('')}</div>
+  ${its.length ? `<div class="thumbs">${its.map(it => { const s = itemStatus(it), r = ref(it.refId); return `<a class="tile" href="#review/${it.id}" style="text-decoration:none;color:inherit"><img class="im" data-blob="${curVer(it).blob}" style="object-position:${it.fit.x}% ${it.fit.y}%"><span class="badge pill ${s}">${STATUS_LABEL[s]}</span><div class="meta"><div class="t">${esc(it.text.headline || r?.title || 'Poster')}</div><div class="small muted">${esc(batch(it.batchId)?.name || '')}</div></div></a>`; }).join('')}</div>`
+    : `<div class="empty">Tiada poster dalam senarai ini.${f === 'awaiting' ? '<br>Upload hasil ChatGPT dalam Batch Studio dulu.' : ''}</div>`}`;
+}
+function vReviewDetail(it) {
+  const r = ref(it.refId), s = itemStatus(it), fit = Object.assign(defaultFit(), it.fit), rv = it.revision || {}, ck = it.checks || {};
+  const siblings = S.items.filter(i => i.versions.length && itemStatus(i) === 'awaiting' && i.id !== it.id);
+  const checks = [['spelling', 'Ejaan Bahasa Melayu betul, tiada huruf pelik'], ['readable', 'Mudah dibaca di skrin telefon'], ['meaning', 'Maksud asal kekal, tiada dakwaan kesihatan/sains tanpa sokongan'], ['brand', 'Warna & font ikut brand kit (maks 2 font)'], ['signature', 'Signature kecil di kanan bawah, tiada kotak'], ['clean', 'Tiada logo/nama/watermark pembuat asal'], ['single', 'Satu poster sahaja, bukan kolaj']];
+  if ((it.detectedMode || it.mode) === 'A' || it.mode === 'auto') checks.push(['modesty', 'Karakter menutup aurat: tudung labuh tutup dada, baju longgar lengan panjang, seluar longgar']);
+  return `<div class="top"><div><a href="#review" class="small">← Semua poster</a><h1 style="margin-top:6px">${esc(it.text.headline || r?.title || 'Poster')}</h1>
+    <p><span class="pill ${s}">${STATUS_LABEL[s]}</span> · ${esc(batch(it.batchId)?.name || '')} · ${it.mode === 'auto' ? (it.detectedMode ? 'Mode ' + it.detectedMode : 'Mode auto') : MODES[it.mode].name}</p></div>
+    <div class="row">${siblings.length ? `<a class="btn ghost sm" href="#review/${siblings[0].id}">Seterusnya →</a>` : ''}</div></div>
+  <div class="two">
+    <div>
+      <canvas class="poster" id="revCanvas" width="1080" height="1350"></canvas>
+      <div class="vers">${it.versions.map((v, i) => `<img data-blob="${v.blob}" class="${i === it.cur ? 'on' : ''}" data-act="pickVer" data-id="${it.id}" data-i="${i}" title="Versi ${i + 1}">`).join('')}
+        <button class="btn ghost sm" data-act="pickResult" data-id="${it.id}" style="align-self:center">+ Versi baru</button></div>
+      <div class="card" style="margin-top:12px;padding:14px">
+        <h3>Saiz 1080×1350</h3>
+        <p class="small muted" style="margin-top:0">Asal: ${curVer(it).w}×${curVer(it).h}px. Laraskan cara gambar dimuatkan.</p>
+        <div class="row"><label class="row small"><input type="radio" name="fm" data-in="fitMode" data-id="${it.id}" value="cover" ${fit.mode === 'cover' ? 'checked' : ''}> Penuh (potong tepi)</label>
+          <label class="row small"><input type="radio" name="fm" data-in="fitMode" data-id="${it.id}" value="contain" ${fit.mode === 'contain' ? 'checked' : ''}> Muat semua (tambah ruang)</label></div>
+        <label class="f">Kedudukan menegak</label><input type="range" min="0" max="100" value="${fit.y}" data-in="fitY" data-id="${it.id}" style="width:100%">
+        <label class="f">Kedudukan melintang</label><input type="range" min="0" max="100" value="${fit.x}" data-in="fitX" data-id="${it.id}" style="width:100%">
+        ${fit.mode === 'contain' ? `<label class="f">Warna ruang kosong</label><div class="row">${S.settings.colors.map(c => `<span class="swatch" style="background:${c.hex};cursor:pointer;${fit.bg === c.hex ? 'outline:2px solid var(--plum)' : ''}" data-act="fitBg" data-id="${it.id}" data-v="${c.hex}" title="${esc(c.name)}"></span>`).join('')}</div>` : ''}
+        <label class="row small" style="margin-top:12px"><input type="checkbox" data-in="fitSig" data-id="${it.id}" ${fit.sig ? 'checked' : ''}> Tambah signature "${esc(S.settings.signature)}" sendiri (guna jika ChatGPT tak letak / salah eja)</label>
+        ${fit.sig ? `<div class="row"><span class="small muted">Saiz</span><input type="range" min="16" max="44" value="${fit.sigSize}" data-in="sigSize" data-id="${it.id}" style="flex:1"><span class="small muted">Warna</span>${['#4A263F', '#292929', '#FFFFFF', '#D99BB0'].map(h => `<span class="swatch" style="background:${h};cursor:pointer;${fit.sigColor === h ? 'outline:2px solid var(--plum)' : ''}" data-act="sigColor" data-id="${it.id}" data-v="${h}"></span>`).join('')}</div>` : ''}
+        <div class="row" style="margin-top:12px"><button class="btn soft sm" data-act="downloadPoster" data-id="${it.id}">Muat turun PNG 1080×1350</button><button class="btn ghost sm" data-act="zoomRef" data-id="${it.refId}">Lihat rujukan asal</button></div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h3>Teks Bahasa Melayu</h3>
+        <label class="f">Headline</label><input type="text" data-in="txt" data-k="headline" data-id="${it.id}" value="${esc(it.text.headline)}">
+        <label class="f">Body</label><textarea data-in="txt" data-k="body" data-id="${it.id}">${esc(it.text.body)}</textarea>
+        <label class="f">Poin sokongan (satu baris satu poin)</label><textarea data-in="txt" data-k="points" data-id="${it.id}" style="min-height:60px">${esc(it.text.points)}</textarea>
+        <p class="small muted">Teks ni digunakan untuk prompt revisi dan Caption Studio. <button class="btn ghost sm" data-act="copySpell" data-id="${it.id}">Copy prompt semak ejaan</button></p>
+      </div>
+      <div class="card" style="margin-top:14px"><h3>Senarai semak</h3><div class="checks">${checks.map(([k, l]) => `<label><input type="checkbox" data-in="check" data-k="${k}" data-id="${it.id}" ${ck[k] ? 'checked' : ''}> ${l}</label>`).join('')}</div></div>
+      <div class="card" style="margin-top:14px"><h3>Minta ChatGPT baiki</h3>
+        <p class="small muted" style="margin-top:0">Pilih perubahan, copy prompt, tampal dalam <b>chat yang sama</b> di ChatGPT, kemudian upload versi baru.</p>
+        <div class="checks">
+          <label><input type="checkbox" data-in="rev" data-k="useText" data-id="${it.id}" ${rv.useText ? 'checked' : ''}> Guna teks yang aku edit di atas</label>
+          <label><input type="checkbox" data-in="rev" data-k="spelling" data-id="${it.id}" ${rv.spelling ? 'checked' : ''}> Betulkan ejaan</label>
+          <label><input type="checkbox" data-in="rev" data-k="signature" data-id="${it.id}" ${rv.signature ? 'checked' : ''}> Betulkan signature</label>
+          <label><input type="checkbox" data-in="rev" data-k="modesty" data-id="${it.id}" ${rv.modesty ? 'checked' : ''}> Betulkan pakaian karakter (aurat)</label>
+        </div>
+        <div class="row" style="margin-top:6px"><div style="flex:1"><label class="f">Saiz teks</label><select data-in="revSel" data-k="size" data-id="${it.id}"><option value="">Kekal</option><option value="bigger" ${rv.size === 'bigger' ? 'selected' : ''}>Lebih besar</option><option value="smaller" ${rv.size === 'smaller' ? 'selected' : ''}>Lebih kecil</option></select></div>
+          <div style="flex:1"><label class="f">Posisi teks</label><select data-in="revSel" data-k="pos" data-id="${it.id}"><option value="">Kekal</option>${[['top', 'Atas'], ['center', 'Tengah'], ['bottom', 'Bawah'], ['left side', 'Kiri'], ['right side', 'Kanan']].map(([v, l]) => `<option value="${v}" ${rv.pos === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div></div>
+        <label class="f">Nota lain</label><textarea data-in="revNote" data-id="${it.id}" style="min-height:60px" placeholder="cth: tukar warna latar jadi cream, besarkan ilustrasi">${esc(rv.note || '')}</textarea>
+        <div class="row" style="margin-top:8px"><button class="btn sm" data-act="copyRevision" data-id="${it.id}">Copy prompt revisi</button><button class="btn ghost sm" data-act="copyPrompt" data-id="${it.id}">Copy prompt asal (jana semula)</button></div>
+      </div>
+      <div class="card row" style="margin-top:14px;justify-content:flex-end">
+        <span class="small muted" style="margin-right:auto">${Object.values(ck).filter(Boolean).length}/${checks.length} disemak</span>
+        <button class="btn bad" data-act="decide" data-v="rejected" data-id="${it.id}">Tolak</button>
+        ${s !== 'awaiting' ? `<button class="btn ghost" data-act="decide" data-v="" data-id="${it.id}">Tandakan semula menunggu</button>` : ''}
+        <button class="btn ok" data-act="decide" data-v="approved" data-id="${it.id}">Luluskan ✓</button>
+      </div>
+    </div>
+  </div>`;
+}
+let drawTimer;
+function drawReviewCanvas() { clearTimeout(drawTimer); drawTimer = setTimeout(() => { const c = $('#revCanvas'), it = item(ui.reviewId); if (c && it) renderPoster(it, c); }, 30); }
+
+/* ---------- Captions ---------- */
+function vCaptions() {
+  const free = S.items.filter(i => itemStatus(i) === 'approved' && !postOfItem(i.id));
+  const posts = [...S.posts].filter(p => !p.published).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  return `<div class="top"><div><h1>Caption Studio</h1><p>Gabungkan poster yang diluluskan jadi post (tunggal atau carousel), kemudian jana caption melalui ChatGPT.</p></div></div>
+  <div class="card"><div class="row"><h3 style="margin:0">Poster diluluskan, belum ada post</h3><span class="spacer"></span>
+    <button class="btn ghost sm" data-act="capSelAll">${ui.capSel.size && ui.capSel.size === free.length ? 'Nyahpilih semua' : 'Pilih semua'}</button>
+    <button class="btn soft sm" data-act="makeSingles" ${ui.capSel.size ? '' : 'disabled'}>Buat post tunggal (${ui.capSel.size})</button>
+    <button class="btn sm" data-act="makeCarousel" ${ui.capSel.size > 1 && ui.capSel.size <= 10 ? '' : 'disabled'}>Buat carousel (${ui.capSel.size})</button></div>
+    ${free.length ? `<div class="thumbs" style="margin-top:12px;grid-template-columns:repeat(auto-fill,minmax(120px,1fr))">${free.map(it => `<div class="tile ${ui.capSel.has(it.id) ? 'sel' : ''}" data-act="capSel" data-id="${it.id}"><img class="im" data-blob="${curVer(it).blob}" style="object-position:${it.fit.x}% ${it.fit.y}%"><span class="chk">${ui.capSel.has(it.id) ? '✓' : ''}</span><div class="meta"><div class="t small">${esc(it.text.headline || ref(it.refId)?.title || '')}</div></div></div>`).join('')}</div>`
+      : `<p class="muted small">Semua poster yang diluluskan sudah ada post. Luluskan lebih banyak poster di Review.</p>`}
+    <p class="small muted" style="margin-bottom:0">Carousel: 2–10 poster (had Instagram).</p></div>
+  <h2 style="margin-top:24px">Post (${posts.length})</h2>
+  ${posts.length ? posts.map(postCard).join('') : '<div class="empty card">Belum ada post.</div>'}`;
+}
+function postCard(p) {
+  const c = p.caption || {}; const st = postStatus(p);
+  return `<div class="card post" id="post-${p.id}">
+    <div><div class="strip">${p.itemIds.map((id, i) => { const it = item(id); return it ? `<div class="s"><img data-blob="${curVer(it).blob}"><span>${i + 1}</span>${p.itemIds.length > 1 ? `<div class="mv"><button data-act="mvItem" data-id="${p.id}" data-i="${i}" data-d="-1">◀</button><button data-act="mvItem" data-id="${p.id}" data-i="${i}" data-d="1">▶</button></div>` : ''}</div>` : ''; }).join('')}</div>
+      <p class="small" style="margin:8px 0 0"><span class="pill ${st}">${STATUS_LABEL[st]}</span> ${p.itemIds.length > 1 ? `<span class="pill mode">Carousel ${p.itemIds.length}</span>` : ''} ${c.approved ? '<span class="pill approved">Caption OK</span>' : ''}</p>
+      ${c.order ? `<p class="small muted">Cadangan susunan: ${esc(c.order)}</p>` : ''}
+      <div class="row" style="margin-top:8px"><button class="btn ghost sm" data-act="delPost" data-id="${p.id}">Leraikan post</button></div>
+    </div>
+    <div>
+      <div class="row"><button class="btn sm" data-act="copyCapPrompt" data-id="${p.id}">Copy prompt caption</button><a class="btn soft sm" href="${esc(S.settings.chatgptUrl)}" target="_blank" rel="noopener">Buka ChatGPT ↗</a><span class="small muted">Tip: tampal juga gambar poster supaya caption lebih tepat.</span></div>
+      <details style="margin-top:10px" ${c.short || c.long ? '' : 'open'}><summary class="small" style="cursor:pointer">Tampal jawapan ChatGPT untuk isi automatik</summary>
+        <textarea id="capraw-${p.id}" placeholder="=== SUSUNAN CAROUSEL ===&#10;...&#10;=== CAPTION PENDEK ===&#10;..."></textarea>
+        <button class="btn sm" data-act="parseCap" data-id="${p.id}" style="margin-top:6px">Isi automatik</button></details>
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px;margin-top:6px">
+        <div><label class="f">Caption pendek ${c.use === 'short' ? '★' : ''}</label><textarea data-in="cap" data-k="short" data-id="${p.id}" style="min-height:90px">${esc(c.short || '')}</textarea></div>
+        <div><label class="f">Caption panjang ${c.use !== 'short' ? '★' : ''}</label><textarea data-in="cap" data-k="long" data-id="${p.id}" style="min-height:90px">${esc(c.long || '')}</textarea></div>
+      </div>
+      <label class="f">Hashtag</label><input type="text" data-in="cap" data-k="hashtags" data-id="${p.id}" value="${esc(c.hashtags || '')}">
+      <label class="f">CTA</label><textarea data-in="cap" data-k="cta" data-id="${p.id}" style="min-height:50px">${esc(c.cta || '')}</textarea>
+      <div class="row" style="margin-top:10px">
+        <span class="small">Guna:</span><label class="row small"><input type="radio" name="use-${p.id}" data-in="capUse" data-id="${p.id}" value="long" ${c.use !== 'short' ? 'checked' : ''}> Panjang</label><label class="row small"><input type="radio" name="use-${p.id}" data-in="capUse" data-id="${p.id}" value="short" ${c.use === 'short' ? 'checked' : ''}> Pendek</label>
+        <span class="spacer"></span><button class="btn ghost sm" data-act="copyFinalCap" data-id="${p.id}">Copy caption akhir</button>
+        <button class="btn ${c.approved ? 'done' : 'ok'} sm" data-act="approveCap" data-id="${p.id}">${c.approved ? 'Caption diluluskan ✓' : 'Luluskan caption'}</button>
+        <a class="btn soft sm" href="#calendar">Jadualkan →</a>
+      </div>
+    </div></div>`;
+}
+function finalCaption(p) { const c = p.caption || {}; const body = c.use === 'short' ? c.short : c.long; return [body, c.hashtags].filter(Boolean).join('\n\n').trim(); }
+
+/* ---------- Calendar ---------- */
+function vCalendar() {
+  const base = ui.calMonth ? new Date(ui.calMonth) : new Date(); base.setDate(1);
+  const y = base.getFullYear(), m = base.getMonth();
+  const start = new Date(y, m, 1 - ((new Date(y, m, 1).getDay() + 6) % 7));
+  const days = []; for (let i = 0; i < 42; i++) days.push(new Date(start.getFullYear(), start.getMonth(), start.getDate() + i));
+  const today = ymd(new Date());
+  const unsched = S.posts.filter(p => !p.date && !p.published);
+  return `<div class="top"><div><h1>Kalendar Kandungan</h1><p>Susun tarikh post. Post perlu caption diluluskan sebelum dieksport.</p></div>
+    <div class="row"><button class="btn ghost sm" data-act="calNav" data-d="-1">←</button><h2 style="margin:0;min-width:180px;text-align:center">${MONTHS_FULL[m]} ${y}</h2><button class="btn ghost sm" data-act="calNav" data-d="1">→</button><button class="btn soft sm" data-act="calNav" data-d="0">Hari ini</button></div></div>
+  ${unsched.length ? `<div class="card" style="margin-bottom:14px"><h3>Belum dijadualkan (${unsched.length})</h3><div class="row">${unsched.map(p => `<div class="row card" style="padding:8px;gap:8px;box-shadow:none">${postThumbs(p, 3)}<input type="date" data-in="postDate" data-id="${p.id}" style="width:auto"><input type="time" data-in="postTime" data-id="${p.id}" value="${p.time || '20:30'}" style="width:auto">${p.caption?.approved ? '' : '<span class="pill rejected">Caption belum lulus</span>'}</div>`).join('')}</div></div>` : ''}
+  <div class="cal">${['Isn', 'Sel', 'Rab', 'Kha', 'Jum', 'Sab', 'Ahd'].map(d => `<div class="h">${d}</div>`).join('')}
+    ${days.map(d => { const k = ymd(d); const ps = S.posts.filter(p => p.date === k).sort((a, b) => (a.time || '').localeCompare(b.time || ''));
+      return `<div class="d ${d.getMonth() !== m ? 'out' : ''} ${k === today ? 'today' : ''}"><div class="dn">${d.getDate()}</div>${ps.map(p => { const it = item(p.itemIds[0]); return `<div class="ev ${p.published ? 'pub' : ''}" data-act="openPost" data-id="${p.id}">${it ? `<img data-blob="${curVer(it).blob}">` : ''}<span>${esc(p.time || '')}${p.itemIds.length > 1 ? ` · ${p.itemIds.length}` : ''}${p.published ? ' ✓' : ''}</span></div>`; }).join('')}</div>`; }).join('')}
+  </div>`;
+}
+function postModal(p) {
+  const c = p.caption || {};
+  openModal(`<h2>Post ${p.itemIds.length > 1 ? 'carousel' : ''}</h2><div class="strip" style="margin-bottom:10px">${p.itemIds.map((id, i) => { const it = item(id); return it ? `<div class="s"><img data-blob="${curVer(it).blob}" style="width:90px"><span>${i + 1}</span></div>` : ''; }).join('')}</div>
+    <div class="row"><div><label class="f">Tarikh</label><input type="date" data-in="postDate" data-id="${p.id}" value="${p.date || ''}"></div><div><label class="f">Masa</label><input type="time" data-in="postTime" data-id="${p.id}" value="${p.time || ''}"></div>
+      <div><label class="f">Platform</label><label class="row small"><input type="checkbox" data-in="plat" data-k="instagram" data-id="${p.id}" ${p.platforms?.instagram ? 'checked' : ''}> Instagram</label><label class="row small"><input type="checkbox" data-in="plat" data-k="tiktok" data-id="${p.id}" ${p.platforms?.tiktok ? 'checked' : ''}> TikTok</label></div></div>
+    <label class="f">Caption akhir</label><pre class="prompt">${esc(finalCaption(p) || '(belum ada caption)')}</pre>
+    <div class="row" style="margin-top:10px">${c.approved ? '<span class="pill approved">Caption diluluskan</span>' : '<a class="btn soft sm" href="#captions" data-act="closeModal">Edit caption</a>'}<span class="spacer"></span>
+      <button class="btn ghost sm" data-act="unschedule" data-id="${p.id}">Buang tarikh</button>
+      <button class="btn ${p.published ? 'done' : 'ok'} sm" data-act="togglePublished" data-id="${p.id}">${p.published ? 'Diterbitkan ✓ (batal)' : 'Tanda sudah diterbitkan'}</button></div>`);
+}
+
+/* ---------- Publish ---------- */
+function vPublish() {
+  const mc = S.settings.metricool;
+  const sched = S.posts.filter(p => p.date && !p.published).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  const ready = sched.filter(p => p.caption?.approved);
+  const pub = S.posts.filter(p => p.published).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  return `<div class="top"><div><h1>Publishing (Metricool)</h1><p>Hanya post yang diluluskan dan ada caption diluluskan boleh dieksport. App ini tak pernah post sendiri.</p></div>
+    <div class="row"><button class="btn" data-act="exportMetricool" ${ready.length ? '' : 'disabled'}>Eksport pakej Metricool (${ready.length})</button></div></div>
+  <div class="card small" style="background:var(--cream);border-color:var(--cream)"><b>Cara hantar ke Metricool (percuma, tanpa API):</b>
+    <ol style="margin:6px 0 0;padding-left:20px"><li><b>Satu-satu:</b> tekan <i>Muat turun gambar</i> dan <i>Copy caption</i> di bawah, kemudian buat post baru dalam Metricool Planner.</li>
+    <li><b>Pukal:</b> eksport pakej (.zip). Upload folder gambar ke Google Drive (share "Anyone with the link"), tampal link setiap gambar dalam kolum <i>Picture Url</i> fail CSV, kemudian import CSV dalam Metricool Planner. Arahan penuh ada dalam BACA-SAYA.txt dalam zip.</li></ol>
+    <p style="margin-bottom:0">Post akan diimport sebagai <b>${mc.draft ? 'draf (kau sahkan sendiri dalam Metricool)' : 'post berjadual'}</b>. Tukar di Tetapan. Zon masa: ${esc(mc.timezone)}.</p></div>
+  <h2 style="margin-top:20px">Dijadualkan (${sched.length})</h2>
+  ${sched.length ? sched.map(p => `<div class="card row" style="margin-bottom:10px">${postThumbs(p, 5)}<div style="flex:1;min-width:200px"><b>${fmtDate(p.date)} ${esc(p.time || '')}</b> · ${[p.platforms?.instagram && 'Instagram', p.platforms?.tiktok && 'TikTok'].filter(Boolean).join(' + ') || '<span class="muted">tiada platform</span>'}<div class="small muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:520px">${esc(finalCaption(p).slice(0, 120))}</div></div>
+      ${p.caption?.approved ? '' : '<span class="pill rejected">Caption belum lulus</span>'}
+      <button class="btn ghost sm" data-act="dlPostImgs" data-id="${p.id}">Muat turun gambar</button><button class="btn ghost sm" data-act="copyFinalCap" data-id="${p.id}" ${p.caption?.approved ? '' : 'disabled'}>Copy caption</button><button class="btn ok sm" data-act="togglePublished" data-id="${p.id}">Tanda diterbitkan</button></div>`).join('') : '<div class="empty card">Tiada post dijadualkan. Set tarikh di Kalendar.</div>'}
+  <h2 style="margin-top:20px">Sudah diterbitkan (${pub.length})</h2>
+  ${pub.length ? `<div class="card list">${pub.map(p => `<div class="row">${postThumbs(p, 5)}<span>${fmtDate(p.date)} ${esc(p.time || '')}</span><span class="spacer"></span><button class="btn ghost sm" data-act="togglePublished" data-id="${p.id}">Batal tanda</button></div>`).join('')}</div>` : '<p class="muted">Belum ada.</p>'}`;
+}
+async function exportMetricool() {
+  const mc = S.settings.metricool;
+  const ps = S.posts.filter(p => p.date && !p.published && p.caption?.approved).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  if (!ps.length) return;
+  toast('Menyediakan pakej…');
+  const files = [], enc = new TextEncoder(), mapRows = [['Baris', 'Tarikh', 'Masa', 'Gambar (ikut susunan)']];
+  const head = ['Text', 'Date', 'Time', 'Draft', 'Facebook', 'Twitter', 'LinkedIn', 'GBP', 'Instagram', 'Pinterest', 'TikTok', 'Youtube', 'Threads', 'Bluesky', ...Array.from({ length: 10 }, (_, i) => `Picture Url ${i + 1}`), 'Instagram Post Type', 'Brand name'];
+  const rows = [head];
+  for (const [n, p] of ps.entries()) {
+    const names = [];
+    for (const [i, id] of p.itemIds.entries()) { const it = item(id); if (!it) continue; const b = await posterBlob(it); const nm = `gambar/${p.date}_${String(n + 1).padStart(2, '0')}_${i + 1}_${fileSafe(it.text.headline || ref(it.refId)?.title)}.png`; files.push({ name: nm, data: new Uint8Array(await b.arrayBuffer()) }); names.push(nm.replace('gambar/', '')); }
+    const pics = Array.from({ length: 10 }, (_, i) => names[i] ? `TAMPAL_LINK_${names[i]}` : '');
+    rows.push([finalCaption(p), p.date, (p.time || '20:30') + ':00', mc.draft ? 'TRUE' : 'FALSE', 'FALSE', 'FALSE', 'FALSE', 'FALSE', p.platforms?.instagram ? 'TRUE' : 'FALSE', 'FALSE', p.platforms?.tiktok ? 'TRUE' : 'FALSE', 'FALSE', 'FALSE', 'FALSE', ...pics, p.platforms?.instagram ? 'POST' : '', mc.brand || '']);
+    mapRows.push([n + 2, p.date, p.time || '', names.join(' | ')]);
+  }
+  const csv = '﻿' + rows.map(r => r.map(csvCell).join(',')).join('\r\n');
+  files.push({ name: 'metricool.csv', data: enc.encode(csv) });
+  files.push({ name: 'senarai-gambar.csv', data: enc.encode('﻿' + mapRows.map(r => r.map(csvCell).join(',')).join('\r\n')) });
+  const captions = ps.map((p, n) => `#${n + 1} — ${p.date} ${p.time || ''}\n${finalCaption(p)}\n`).join('\n----------------\n\n');
+  files.push({ name: 'caption.txt', data: enc.encode(captions) });
+  files.push({ name: 'BACA-SAYA.txt', data: enc.encode(`PAKEJ METRICOOL — Najihah Content Studio
+Dieksport: ${new Date().toLocaleString('ms-MY')}
+Jumlah post: ${ps.length}
+
+FOLDER "gambar": semua poster 1080x1350 PNG, nama fail ikut tarikh dan susunan carousel.
+metricool.csv: satu baris untuk setiap post (caption, tarikh, masa, platform).
+senarai-gambar.csv: gambar mana untuk baris mana.
+caption.txt: semua caption untuk copy manual.
+
+CARA A — POST SATU-SATU (paling mudah)
+1. Dalam Metricool, buka Planner > Create post.
+2. Upload gambar dari folder "gambar" (ikut susunan nombor untuk carousel).
+3. Copy caption dari caption.txt, set tarikh & masa, kemudian simpan.
+
+CARA B — IMPORT CSV PUKAL
+Metricool hanya terima gambar melalui link awam dalam CSV.
+1. Upload folder "gambar" ke Google Drive. Share: "Anyone with the link".
+2. Dalam metricool.csv, ganti setiap TAMPAL_LINK_xxx dengan link Google Drive gambar tersebut (link mesti berakhir dengan view?usp=sharing).
+3. Dalam Metricool: Planner > ikon Import (CSV). Pilih format tarikh YYYY-MM-DD dan masa 00:00:00.
+4. Semak post yang diimport sebelum ia diterbitkan.
+Nota: nama kolum dibuat ikut template Metricool. Jika Metricool tolak, muat turun template terkini mereka dan salin nilai dari fail ini.
+Draft=${mc.draft ? 'TRUE (post masuk sebagai draf, kau sahkan sendiri)' : 'FALSE (post terus dijadualkan)'}
+Zon masa: ${mc.timezone}
+`) });
+  downloadBlob(makeZip(files), `metricool-${ymd(new Date())}.zip`);
+  log(`Pakej Metricool dieksport (${ps.length} post)`); save();
+}
+
+/* ---------- Settings ---------- */
+function vSettings() {
+  const st = S.settings, mc = st.metricool;
+  return `<div class="top"><div><h1>Tetapan</h1><p>Brand kit dan peraturan ini dimasukkan secara automatik dalam setiap prompt.</p></div></div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(340px,1fr))">
+  <div class="card"><h3>Identiti brand</h3>
+    <label class="f">Nama brand</label><input type="text" data-in="set" data-k="brandName" value="${esc(st.brandName)}">
+    <label class="f">Teks signature</label><input type="text" data-in="set" data-k="signature" value="${esc(st.signature)}">
+    <label class="f">Warna brand</label>${st.colors.map((c, i) => `<div class="row" style="margin-bottom:6px"><input type="color" value="${c.hex}" data-in="color" data-i="${i}" style="width:42px;height:34px;padding:0;border:0;background:none"><input type="text" value="${esc(c.name)}" data-in="colorName" data-i="${i}" style="flex:1"><code>${c.hex}</code><button class="btn ghost sm" data-act="delColor" data-i="${i}">×</button></div>`).join('')}
+    <button class="btn ghost sm" data-act="addColor">+ Warna</button>
+  </div>
+  <div class="card"><h3>Tipografi &amp; reka bentuk</h3>
+    <label class="f">Font komik / ilustrasi</label><input type="text" data-in="font" data-k="comic" value="${esc(st.fonts.comic)}">
+    <label class="f">Font headline quote</label><input type="text" data-in="font" data-k="quote" value="${esc(st.fonts.quote)}">
+    <label class="f">Font body</label><input type="text" data-in="font" data-k="body" value="${esc(st.fonts.body)}">
+    <label class="f">Font signature</label><input type="text" data-in="font" data-k="signature" value="${esc(st.fonts.signature)}">
+    <label class="f">Latar belakang</label><select data-in="set" data-k="background"><option value="auto" ${st.background === 'auto' ? 'selected' : ''}>Auto (pilih ikut reka bentuk)</option><option value="white" ${st.background === 'white' ? 'selected' : ''}>Putih bersih</option><option value="dots" ${st.background === 'dots' ? 'selected' : ''}>Putih dengan titik halus</option></select>
+  </div>
+  <div class="card"><h3>Peraturan kandungan</h3>
+    <label class="f">Peraturan pakaian karakter (Muslimah)</label><textarea data-in="set" data-k="modesty">${esc(st.modesty)}</textarea>
+    <label class="f">Gaya bahasa</label><textarea data-in="set" data-k="language" style="min-height:60px">${esc(st.language)}</textarea>
+    <label class="f">Peraturan tambahan untuk semua poster</label><textarea data-in="set" data-k="extraRules" placeholder="cth: elakkan emoji dalam poster">${esc(st.extraRules)}</textarea>
+    <label class="f">Nada caption</label><input type="text" data-in="set" data-k="captionTone" value="${esc(st.captionTone)}">
+  </div>
+  <div class="card"><h3>ChatGPT &amp; Metricool</h3>
+    <label class="f">Link ChatGPT (boleh guna link Custom GPT / Project kau)</label><input type="text" data-in="set" data-k="chatgptUrl" value="${esc(st.chatgptUrl)}">
+    <p class="small muted">Tiada API key diperlukan. App ini tak simpan sebarang kata laluan atau key.</p>
+    <label class="f">Zon masa Metricool</label><input type="text" data-in="mc" data-k="timezone" value="${esc(mc.timezone)}">
+    <label class="f">Nama brand dalam Metricool (pilihan)</label><input type="text" data-in="mc" data-k="brand" value="${esc(mc.brand)}">
+    <label class="row small" style="margin-top:10px"><input type="checkbox" data-in="mcBool" data-k="draft" ${mc.draft ? 'checked' : ''}> Import ke Metricool sebagai draf (disyorkan)</label>
+    <label class="row small"><input type="checkbox" data-in="mcBool" data-k="instagram" ${mc.instagram ? 'checked' : ''}> Instagram secara lalai</label>
+    <label class="row small"><input type="checkbox" data-in="mcBool" data-k="tiktok" ${mc.tiktok ? 'checked' : ''}> TikTok secara lalai</label>
+    <p class="small muted">API Metricool (post automatik) perlukan plan Advanced/Custom dan gambar di link awam, jadi versi ini guna eksport CSV/zip.</p>
+  </div>
+  <div class="card"><h3>Storan &amp; backup</h3>
+    <p class="small" id="storageInfo">Mengira…</p>
+    <p class="small muted">Semua rujukan dan poster disimpan dalam browser ini sahaja (IndexedDB). Kalau clear data browser atau tukar komputer, data hilang. Buat backup selalu.</p>
+    <div class="row"><button class="btn sm" data-act="backup">Muat turun backup</button><button class="btn ghost sm" data-act="restore">Pulihkan dari backup</button></div>
+    <div class="row" style="margin-top:14px"><button class="btn ghost sm" data-act="resetSettings">Set semula brand kit asal</button><button class="btn bad sm" data-act="wipe">Padam semua data</button></div>
+  </div>
+  </div>`;
+}
+async function storageInfo() {
+  const el = $('#storageInfo'); if (!el) return;
+  let t = `${S.refs.length} rujukan · ${S.items.reduce((a, i) => a + i.versions.length, 0)} versi poster · ${S.posts.length} post.`;
+  try { const e = await navigator.storage.estimate(); t += ` Guna ${(e.usage / 1048576).toFixed(1)} MB daripada ~${(e.quota / 1073741824).toFixed(1)} GB.`; } catch {}
+  el.textContent = t;
+}
+async function backup() {
+  toast('Menyediakan backup…');
+  const keys = await idb.keys('blobs'); const blobs = {};
+  for (const k of keys) { const b = await idb.get('blobs', k); blobs[k] = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(b); }); }
+  downloadBlob(new Blob([JSON.stringify({ app: 'najihah-content-studio', version: 1, at: now(), state: S, blobs })], { type: 'application/json' }), `najihah-studio-backup-${ymd(new Date())}.json`);
+}
+async function restore(file) {
+  try {
+    const data = JSON.parse(await file.text()); if (data.app !== 'najihah-content-studio') throw new Error('Bukan fail backup studio ini');
+    if (!confirm('Pulihkan backup? Data semasa akan diganti.')) return;
+    await idb.clear('blobs'); urlCache.clear();
+    for (const [k, d] of Object.entries(data.blobs)) await idb.put('blobs', k, await (await fetch(d)).blob());
+    S = data.state; await idb.put('kv', 'state', S); await loadState(); toast('Backup dipulihkan.'); render();
+  } catch (e) { alert('Gagal pulihkan: ' + e.message); }
+}
+
+/* ---------- Guide ---------- */
+function vGuide() {
+  return `<div class="top"><div><h1>Cara Guna</h1><p>Aliran kerja percuma guna ChatGPT biasa, tanpa API berbayar.</p></div></div>
+  <div class="card guide"><ol>
+    <li><b>Reference Library</b>: upload poster rujukan, susun dalam koleksi, letak tajuk, kategori dan nota. Rujukan boleh diguna semula bila-bila.</li>
+    <li><b>Batch Studio</b>: upload 5–20 poster sekali gus (atau pilih dari Library). Untuk setiap poster, pilih mode (atau biar Auto).</li>
+    <li>Untuk setiap poster, buka <b>chat baru</b> dalam ChatGPT: tekan <i>① Copy gambar</i> → tampal dalam ChatGPT, tekan <i>② Copy prompt</i> → tampal dan hantar. Prompt dah ada brand kit, mode, peraturan aurat, saiz 1080×1350, signature dan larangan kolaj.</li>
+    <li>ChatGPT akan bagi analisis + teks Melayu dahulu, kemudian gambar. Klik kanan gambar → <b>Copy image</b>, klik kotak <i>③ Hasil</i> dalam app, tekan <b>Ctrl+V</b>. (Atau muat turun dan seret masuk.) Pilihan: tampal teks MODE/HEADLINE/BODY supaya app simpan teks Melayu.</li>
+    <li><b>Review</b>: app ubah saiz ke 1080×1350 (laraskan kedudukan potongan), semak senarai semak, edit teks, dan copy <i>prompt revisi</i> kalau perlu baiki. Upload versi baru, kemudian <b>Luluskan</b> atau <b>Tolak</b>.</li>
+    <li><b>Caption Studio</b>: pilih poster yang diluluskan → buat post tunggal atau carousel → copy prompt caption ke ChatGPT → tampal jawapan → app isi caption pendek/panjang, hashtag, CTA → luluskan caption.</li>
+    <li><b>Kalendar</b>: set tarikh dan masa setiap post.</li>
+    <li><b>Publishing</b>: muat turun gambar + copy caption untuk Metricool, atau eksport pakej CSV/zip. Tiada apa diterbitkan automatik.</li>
+    <li><b>Tetapan</b>: ubah brand kit, peraturan, dan buat <b>backup</b> selalu (data hanya dalam browser ini).</li>
+  </ol>
+  <h3>Tips</h3><ul class="small">
+    <li>Kalau guna ChatGPT Plus, buat satu <b>Project</b> dalam ChatGPT khas untuk poster dan letak link-nya di Tetapan.</li>
+    <li>ChatGPT selalunya jana saiz 1024×1536. App akan potong ke 4:5. Kalau teks terpotong, pilih <i>Muat semua</i> atau laraskan kedudukan.</li>
+    <li><b>Guna di phone:</b> buka link studio dalam Chrome/Safari → menu Share/⋮ → <i>Add to Home Screen</i>. Data phone dan laptop berasingan; guna backup untuk pindah.</li>
+    <li>Pelan ChatGPT percuma ada had jana gambar sehari. Kalau kena had, sambung esok, kerja kau tetap tersimpan di sini.</li>
+  </ul></div>`;
+}
+
+/* ================= Events ================= */
+let pickTarget = null;
+function pickFiles(target, multiple = true) { pickTarget = target; const fp = $('#filePick'); fp.multiple = multiple; fp.accept = target.type === 'restore' ? 'application/json,.json' : 'image/*'; fp.value = ''; fp.click(); }
+$('#filePick').addEventListener('change', async e => { const files = [...e.target.files]; const t = pickTarget; pickTarget = null; if (!files.length || !t) return; await handleFiles(t, files); });
+async function handleFiles(t, files) {
+  if (t.type === 'library') { const col = ui.lib.col === 'all' ? 'Umum' : ui.lib.col; await addRefs(files, col); toast(`${files.length} rujukan ditambah.`); render(); }
+  else if (t.type === 'newBatch') {
+    const imgs = files.filter(f => f.type.startsWith('image/'));
+    if (imgs.length > 20) toast('Maksimum 20 untuk satu batch. 20 pertama sahaja diambil.');
+    const refs = await addRefs(imgs.slice(0, 20), 'Umum'); const b = createBatch(refs); location.hash = `batch/${b.id}`;
+  }
+  else if (t.type === 'addToBatch') { const b = batch(t.id); const have = S.items.filter(i => i.batchId === b.id).length; const refs = await addRefs(files.slice(0, 20 - have), 'Umum'); const tmp = createBatch(refs); S.items.filter(i => i.batchId === tmp.id).forEach(i => i.batchId = b.id); refs.forEach(r => r.usedIn = r.usedIn.filter(x => x !== tmp.id).concat(b.id)); S.batches = S.batches.filter(x => x.id !== tmp.id); S.activity.shift(); save(); render(); }
+  else if (t.type === 'result') attachResult(t.id, files[0]);
+  else if (t.type === 'product') { const it = item(t.id); it.productBlob = await saveBlob(files[0]); save(); render(); }
+  else if (t.type === 'restore') restore(files[0]);
+}
+
+const ACT = {
+  goto: el => go(el.dataset.to),
+  closeModal: () => closeModal(),
+  closeModalBg: (el, e) => { if (e.target === el) closeModal(); },
+  newBatchUpload: () => pickFiles({ type: 'newBatch' }),
+  uploadRefs: () => pickFiles({ type: 'library' }),
+  newCollection: () => { const n = prompt('Nama koleksi baru:'); if (n && n.trim() && !S.collections.includes(n.trim())) { S.collections.push(n.trim()); ui.lib.col = n.trim(); save(); render(); } },
+  toggleSelect: () => { ui.lib.selecting = !ui.lib.selecting; ui.lib.sel.clear(); render(); },
+  libCol: el => { ui.lib.col = el.dataset.v; render(); },
+  selRef: el => { const s = ui.lib.sel, id = el.dataset.id; s.has(id) ? s.delete(id) : s.add(id); render(); },
+  selAll: () => { filteredRefs().forEach(r => ui.lib.sel.add(r.id)); render(); },
+  openRef: el => refModal(ref(el.dataset.id)),
+  zoomRef: el => { const r = ref(el.dataset.id); if (r) openModal(`<h2>${esc(r.title)}</h2><img data-blob="${r.blob}" style="max-width:100%;max-height:75vh;display:block;margin:auto;border-radius:10px">${r.notes ? `<p class="small">${esc(r.notes)}</p>` : ''}`); },
+  saveRef: el => { const r = ref(el.dataset.id); r.title = $('#rTitle').value.trim() || r.title; r.category = $('#rCat').value.trim(); r.collection = $('#rCol').value; r.notes = $('#rNotes').value; save(); closeModal(); render(); toast('Disimpan.'); },
+  delRef: el => { if (!confirm('Padam rujukan ini? Poster dalam batch yang guna rujukan ini akan kekal.')) return; const r = ref(el.dataset.id); S.refs = S.refs.filter(x => x !== r); if (!S.items.some(i => i.refId === r.id)) idb.del('blobs', r.blob); save(); closeModal(); render(); },
+  refToBatch: el => { const b = createBatch([ref(el.dataset.id)]); closeModal(); location.hash = `batch/${b.id}`; },
+  batchFromSel: () => { const refs = [...ui.lib.sel].map(ref).filter(Boolean); if (refs.length > 20) toast('Maksimum 20. 20 pertama diambil.'); const b = createBatch(refs); ui.lib.sel.clear(); ui.lib.selecting = false; location.hash = `batch/${b.id}`; },
+  pickFromLib: (el, e) => { e.preventDefault(); ui.lib.selecting = true; ui.lib.sel.clear(); go('library'); },
+  openBatch: el => { location.hash = `batch/${el.dataset.id}`; },
+  renameBatch: el => { const b = batch(el.dataset.id); const n = prompt('Nama batch:', b.name); if (n) { b.name = n; save(); render(); } },
+  setAllMode: el => { const v = prompt('Set mode untuk semua poster dalam batch: taip A, B, C, D atau auto', 'auto'); if (!v) return; const m = v.trim().toUpperCase() === 'AUTO' ? 'auto' : v.trim().toUpperCase(); if (!['auto', 'A', 'B', 'C', 'D'].includes(m)) return toast('Mode tak sah'); S.items.filter(i => i.batchId === el.dataset.id).forEach(i => i.mode = m); save(); render(); },
+  addToBatch: el => pickFiles({ type: 'addToBatch', id: el.dataset.id }),
+  delBatch: el => { if (!confirm('Padam batch ini dan semua poster hasilnya? Rujukan dalam Library kekal.')) return; const id = el.dataset.id; const its = S.items.filter(i => i.batchId === id); its.forEach(i => { i.versions.forEach(v => idb.del('blobs', v.blob)); S.posts.forEach(p => p.itemIds = p.itemIds.filter(x => x !== i.id)); }); S.posts = S.posts.filter(p => p.itemIds.length); S.items = S.items.filter(i => i.batchId !== id); S.batches = S.batches.filter(b => b.id !== id); log('Batch dipadam'); save(); go('batch'); },
+  copyRefImg: el => { const it = item(el.dataset.id); const r = ref(it.refId); if (r) copyImage(r.blob, fileSafe(r.title)); },
+  copyProduct: el => { const it = item(el.dataset.id); if (it.productBlob) copyImage(it.productBlob, 'produk'); },
+  pickProduct: el => pickFiles({ type: 'product', id: el.dataset.id }, false),
+  copyPrompt: el => { const it = item(el.dataset.id); copyText(buildPrompt(it)); if (!it.promptCopied) { it.promptCopied = true; save(); render(); } },
+  viewPrompt: el => { const it = item(el.dataset.id); openModal(`<h2>Prompt untuk ChatGPT</h2><pre class="prompt" style="max-height:60vh">${esc(buildPrompt(it))}</pre><div class="row" style="margin-top:10px"><button class="btn" data-act="copyPrompt" data-id="${it.id}">Copy prompt</button></div>`); },
+  toggleAnalysis: el => { ui.openAnalysis = ui.openAnalysis === el.dataset.id ? null : el.dataset.id; render(); },
+  saveAnalysis: el => { const it = item(el.dataset.id); const raw = $(`#an-${it.id}`).value; it.analysis = raw; const p = parseAnalysis(raw); if (p.mode) it.detectedMode = p.mode; ['headline', 'body', 'points'].forEach(k => { if (p[k]) it.text[k] = p[k]; }); save(); ui.openAnalysis = null; render(); toast(p.headline ? 'Teks Melayu disimpan.' : 'Disimpan. Tak jumpa HEADLINE, isi manual di Review.'); },
+  pickResult: el => pickFiles({ type: 'result', id: el.dataset.id }, false),
+  revFilter: el => { ui.reviewFilter = el.dataset.v; render(); },
+  pickVer: el => { const it = item(el.dataset.id); it.cur = +el.dataset.i; save(); render(); },
+  fitBg: el => { const it = item(el.dataset.id); it.fit.bg = el.dataset.v; save(); render(); },
+  sigColor: el => { const it = item(el.dataset.id); it.fit.sigColor = el.dataset.v; save(); render(); },
+  downloadPoster: async el => { const it = item(el.dataset.id); downloadBlob(await posterBlob(it), `${fileSafe(it.text.headline || ref(it.refId)?.title)}-1080x1350.png`); },
+  copySpell: el => { const it = item(el.dataset.id); copyText(`Semak ejaan, tatabahasa dan kebolehbacaan teks Bahasa Melayu (Malaysia) ini untuk poster media sosial. Senaraikan kesilapan dan beri versi yang dibetulkan. Kekalkan maksud dan nada santai.\n\nHEADLINE: ${it.text.headline}\nBODY: ${it.text.body}${it.text.points ? `\nPOINTS:\n${it.text.points}` : ''}`); },
+  copyRevision: el => { const it = item(el.dataset.id); copyText(buildRevisionPrompt(it), 'Prompt revisi disalin. Tampal dalam chat yang sama.'); },
+  decide: el => { const it = item(el.dataset.id); it.decision = el.dataset.v; if (el.dataset.v !== 'approved') { const p = postOfItem(it.id); if (p && !p.published) { p.itemIds = p.itemIds.filter(x => x !== it.id); if (!p.itemIds.length) S.posts = S.posts.filter(x => x !== p); } }
+    log(`Poster "${it.text.headline || ref(it.refId)?.title}" ${el.dataset.v === 'approved' ? 'diluluskan' : el.dataset.v === 'rejected' ? 'ditolak' : 'ditanda semula menunggu'}`); save();
+    const next = S.items.find(i => i.id !== it.id && i.versions.length && itemStatus(i) === 'awaiting');
+    toast(el.dataset.v === 'approved' ? 'Diluluskan ✓' : 'Dikemas kini'); location.hash = next ? `review/${next.id}` : 'review'; },
+  capSel: el => { const s = ui.capSel, id = el.dataset.id; s.has(id) ? s.delete(id) : s.add(id); render(); },
+  capSelAll: () => { const free = S.items.filter(i => itemStatus(i) === 'approved' && !postOfItem(i.id)); if (ui.capSel.size === free.length) ui.capSel.clear(); else free.forEach(i => ui.capSel.add(i.id)); render(); },
+  makeSingles: () => { [...ui.capSel].forEach(id => S.posts.push(newPost([id]))); log(`${ui.capSel.size} post tunggal dicipta`); ui.capSel.clear(); save(); render(); },
+  makeCarousel: () => { S.posts.push(newPost([...ui.capSel])); log(`Carousel ${ui.capSel.size} poster dicipta`); ui.capSel.clear(); save(); render(); },
+  mvItem: el => { const p = post(el.dataset.id), i = +el.dataset.i, j = i + +el.dataset.d; if (j < 0 || j >= p.itemIds.length) return; [p.itemIds[i], p.itemIds[j]] = [p.itemIds[j], p.itemIds[i]]; save(); render(); },
+  delPost: el => { if (!confirm('Leraikan post ini? Poster akan kembali ke senarai diluluskan.')) return; S.posts = S.posts.filter(p => p.id !== el.dataset.id); save(); render(); },
+  copyCapPrompt: el => copyText(buildCaptionPrompt(post(el.dataset.id))),
+  parseCap: el => { const p = post(el.dataset.id); const raw = $(`#capraw-${p.id}`).value; const c = parseCaption(raw); if (!c.short && !c.long) return toast('Tak jumpa bahagian === CAPTION ===. Pastikan format sama.'); p.caption = Object.assign(p.caption || {}, c, { approved: false });
+    const nums = (c.order.match(/\d+/g) || []).map(n => +n - 1); if (p.itemIds.length > 1 && nums.length === p.itemIds.length && new Set(nums).size === nums.length && nums.every(n => n >= 0 && n < p.itemIds.length)) { p.itemIds = nums.map(n => p.itemIds[n]); toast('Caption diisi & susunan carousel dikemas kini.'); } else toast('Caption diisi.'); save(); render(); },
+  copyFinalCap: el => copyText(finalCaption(post(el.dataset.id)), 'Caption disalin.'),
+  approveCap: el => { const p = post(el.dataset.id); p.caption = p.caption || {}; if (!p.caption.approved && !finalCaption(p)) return toast('Isi caption dulu.'); p.caption.approved = !p.caption.approved; if (p.caption.approved) log('Caption diluluskan'); save(); render(); },
+  calNav: el => { const d = +el.dataset.d; if (!d) ui.calMonth = null; else { const b = ui.calMonth ? new Date(ui.calMonth) : new Date(); b.setDate(1); b.setMonth(b.getMonth() + d); ui.calMonth = b.toISOString(); } render(); },
+  openPost: el => postModal(post(el.dataset.id)),
+  unschedule: el => { const p = post(el.dataset.id); p.date = ''; save(); closeModal(); render(); },
+  togglePublished: el => { const p = post(el.dataset.id); p.published = !p.published; if (p.published && !p.date) p.date = ymd(new Date()); log(p.published ? 'Post ditanda diterbitkan' : 'Tanda terbit dibatalkan'); save(); closeModal(); render(); },
+  dlPostImgs: async el => { const p = post(el.dataset.id); for (const [i, id] of p.itemIds.entries()) { const it = item(id); downloadBlob(await posterBlob(it), `${p.date}_${i + 1}_${fileSafe(it.text.headline)}.png`); await new Promise(r => setTimeout(r, 300)); } },
+  exportMetricool: () => exportMetricool(),
+  addColor: () => { S.settings.colors.push({ name: 'Warna baru', hex: '#cccccc' }); save(); render(); },
+  delColor: el => { S.settings.colors.splice(+el.dataset.i, 1); save(); render(); },
+  backup: () => backup(),
+  restore: () => pickFiles({ type: 'restore' }, false),
+  resetSettings: () => { if (confirm('Set semula brand kit kepada asal?')) { S.settings = structuredClone(DEFAULT_SETTINGS); save(); render(); } },
+  wipe: async () => { if (!confirm('Padam SEMUA data studio? Buat backup dulu. Tindakan ini tak boleh diundur.')) return; await idb.clear('blobs'); await idb.clear('kv'); location.reload(); },
+};
+function newPost(ids) { const mc = S.settings.metricool; return { id: uid(), itemIds: ids, caption: { use: 'long' }, date: '', time: '20:30', platforms: { instagram: mc.instagram, tiktok: mc.tiktok }, published: false, createdAt: now() }; }
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]');
+  if (el && ACT[el.dataset.act]) { if (el.tagName === 'BUTTON' || el.dataset.act === 'pickFromLib') e.preventDefault(); ACT[el.dataset.act](el, e); return; }
+  const dz = e.target.closest('[data-drop]');
+  if (dz && dz.dataset.drop === 'library') pickFiles({ type: 'library' });
+  else if (dz && dz.dataset.drop === 'batch') pickFiles({ type: 'newBatch' });
+});
+
+// Inputs
+const IN = {
+  libQ: el => { ui.lib.q = el.value; rerenderKeepFocus(el); },
+  libCat: el => { ui.lib.cat = el.value; render(); },
+  moveCol: el => { if (!el.value) return; ui.lib.sel.forEach(id => { const r = ref(id); if (r) r.collection = el.value; }); toast(`${ui.lib.sel.size} dipindah ke ${el.value}`); ui.lib.sel.clear(); save(); render(); },
+  itemMode: el => { item(el.dataset.id).mode = el.value; save(); },
+  itemProduct: el => { const it = item(el.dataset.id); it.hasProduct = el.checked; if (el.checked && it.mode === 'auto') it.mode = 'D'; save(); render(); },
+  itemNotes: el => { item(el.dataset.id).notes = el.value; save(); },
+  fitMode: el => { const it = item(el.dataset.id); it.fit.mode = el.value; save(); render(); },
+  fitY: el => { item(el.dataset.id).fit.y = +el.value; save(); drawReviewCanvas(); },
+  fitX: el => { item(el.dataset.id).fit.x = +el.value; save(); drawReviewCanvas(); },
+  fitSig: el => { item(el.dataset.id).fit.sig = el.checked; save(); render(); },
+  sigSize: el => { item(el.dataset.id).fit.sigSize = +el.value; save(); drawReviewCanvas(); },
+  txt: el => { item(el.dataset.id).text[el.dataset.k] = el.value; save(); },
+  check: el => { const it = item(el.dataset.id); it.checks = it.checks || {}; it.checks[el.dataset.k] = el.checked; save(); },
+  rev: el => { const it = item(el.dataset.id); it.revision = it.revision || {}; it.revision[el.dataset.k] = el.checked; save(); },
+  revSel: el => { const it = item(el.dataset.id); it.revision = it.revision || {}; it.revision[el.dataset.k] = el.value; save(); },
+  revNote: el => { const it = item(el.dataset.id); it.revision = it.revision || {}; it.revision.note = el.value; save(); },
+  cap: el => { const p = post(el.dataset.id); p.caption = p.caption || {}; p.caption[el.dataset.k] = el.value; if (p.caption.approved) { p.caption.approved = false; const b = $(`[data-act=approveCap][data-id="${p.id}"]`); if (b) { b.className = 'btn ok sm'; b.textContent = 'Luluskan caption'; } } save(); },
+  capUse: el => { post(el.dataset.id).caption.use = el.value; save(); },
+  postDate: el => { const p = post(el.dataset.id); p.date = el.value; save(); if (el.closest('.modal')) { render(); } else render(); },
+  postTime: el => { post(el.dataset.id).time = el.value; save(); },
+  plat: el => { const p = post(el.dataset.id); p.platforms = p.platforms || {}; p.platforms[el.dataset.k] = el.checked; save(); },
+  set: el => { S.settings[el.dataset.k] = el.value; save(); },
+  font: el => { S.settings.fonts[el.dataset.k] = el.value; save(); },
+  color: el => { S.settings.colors[+el.dataset.i].hex = el.value.toUpperCase(); save(); },
+  colorName: el => { S.settings.colors[+el.dataset.i].name = el.value; save(); },
+  mc: el => { S.settings.metricool[el.dataset.k] = el.value; save(); },
+  mcBool: el => { S.settings.metricool[el.dataset.k] = el.checked; save(); },
+};
+const LIVE = new Set(['libQ', 'fitY', 'fitX', 'sigSize', 'txt', 'revNote', 'cap', 'itemNotes', 'set', 'font', 'colorName', 'mc']);
+function rerenderKeepFocus(el) { const k = el.dataset.in, pos = el.selectionStart; render(); const n = $(`[data-in="${k}"]`); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch {} } }
+document.addEventListener('input', e => { const el = e.target.closest('[data-in]'); if (el && LIVE.has(el.dataset.in)) IN[el.dataset.in](el); });
+document.addEventListener('change', e => { const el = e.target.closest('[data-in]'); if (el && !LIVE.has(el.dataset.in) && IN[el.dataset.in]) IN[el.dataset.in](el); if (el && el.dataset.in === 'color') render(); });
+
+// Drag & drop
+document.addEventListener('dragover', e => { const dz = e.target.closest('[data-drop]'); if (dz) { e.preventDefault(); dz.classList.add('hot'); } });
+document.addEventListener('dragleave', e => { const dz = e.target.closest('[data-drop]'); if (dz) dz.classList.remove('hot'); });
+document.addEventListener('drop', async e => {
+  const dz = e.target.closest('[data-drop]'); if (!dz) return; e.preventDefault(); dz.classList.remove('hot');
+  const files = [...e.dataTransfer.files].filter(f => f.type.startsWith('image/')); if (!files.length) return toast('Tiada gambar dikesan. Muat turun dulu dari ChatGPT, kemudian seret fail.');
+  const k = dz.dataset.drop;
+  if (k === 'library') handleFiles({ type: 'library' }, files);
+  else if (k === 'batch') handleFiles({ type: 'newBatch' }, files);
+  else if (k === 'item') attachResult(dz.dataset.id, files[0]);
+});
+window.addEventListener('dragover', e => e.preventDefault()); window.addEventListener('drop', e => e.preventDefault());
+
+// Paste image from ChatGPT
+document.addEventListener('focusin', e => { const r = e.target.closest('[data-res]'); if (r) ui.activeItem = r.dataset.res; });
+document.addEventListener('paste', e => {
+  const files = [...(e.clipboardData?.items || [])].filter(i => i.kind === 'file' && i.type.startsWith('image/')).map(i => i.getAsFile());
+  if (!files.length) return;
+  const tag = (e.target.tagName || '').toLowerCase(); if (tag === 'textarea' || tag === 'input') return;
+  e.preventDefault();
+  if (ui.view === 'batch' && ui.activeItem && item(ui.activeItem)) attachResult(ui.activeItem, files[0]);
+  else if (ui.view === 'review' && ui.reviewId) attachResult(ui.reviewId, files[0]);
+  else if (ui.view === 'library') handleFiles({ type: 'library' }, files);
+  else toast('Klik kotak "Hasil" poster yang betul dahulu, kemudian Ctrl+V.');
+});
+
+/* ================= Boot ================= */
+(async () => {
+  try { await loadState(); } catch (e) { alert('Browser ini tak benarkan storan (IndexedDB). Cuba buka dalam Chrome/Edge biasa, bukan mod Incognito.'); }
+  const [v, id] = location.hash.slice(1).split('/'); ui.view = v || 'dashboard'; if (v === 'batch') ui.batchId = id || null; if (v === 'review') ui.reviewId = id || null;
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  render();
+  new MutationObserver(() => { if (ui.view === 'settings') storageInfo(); }).observe($('#main'), { childList: true });
+  if (ui.view === 'settings') storageInfo();
+})();
+</script>
+</body>
+</html>
